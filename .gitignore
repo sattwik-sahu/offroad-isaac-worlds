@@ -1,0 +1,28 @@
+# generated data
+worlds/
+assets/*
+!assets/materials/
+!assets/catalog/
+assets/catalog/*
+!assets/catalog/library.json
+robots/*/usd/
+robots/*/*.usda
+robots/warthog/warthog.urdf
+z/
+site/
+.venv/
+__pycache__/
+*.pyc
+
+# ROS 2 build output
+ros2_ws/build/
+ros2_ws/install/
+ros2_ws/log/
+
+# private (third-party characters, local notes)
+configs/private/
+tools/easter_eggs.py
+tools/char_rig.py
+tools/convert_glb.py
+tools/render_tour.py
+README.private.md

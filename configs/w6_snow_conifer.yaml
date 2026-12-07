@@ -1,0 +1,159 @@
+name: w6_snow_conifer
+title: "Subalpine Conifer Forest - Winter Snow, Frozen Ponds"
+# Plant community: Rocky Mountain subalpine spruce-fir forest in winter (Engelmann spruce ~70 % of the overstory,
+# subalpine fir dominating the understory, lodgepole/limber pine on drier ground; common juniper shrubs).
+# Mature stands ~400-550 trees/ha (SDI ~224 at ~25 cm QMD). Stand-ins from the asset library: Eastern hemlock
+# (narrow-crowned spruce stand-in), Douglas-fir (subalpine fir stand-in), white pine (limber/lodgepole stand-in).
+# Ground under 0.3-1 m of snow: no herbs or grass visible; deadfall, stumps and boulders poke through.
+seed: 6006
+
+spawn: {xy: [-42.0, -42.0], size: 10.0, yaw_deg: 45.0}
+goals: [[44.0, 42.0], [50.0, -18.0], [-16.0, 50.0], [4.0, 2.0], [-50.0, 20.0], [22.0, -48.0]]
+
+terrain:
+  size: 120.0
+  res: 0.25
+  relief: 0.62                # global relief factor: gentle, robot-safe undulation (slope p95 ~ 8-11 deg)
+  chunks: 8
+  skirt: 40.0
+  skirt_res: 2.0
+  skirt_rise: 6.0
+  skirt_far: 400.0
+  far_rise: 50.0
+  warp_scale: 80.0
+  warp_strength: 18.0
+  base: {scale: 120.0, amp: 6.0}
+  ridged: {scale: 50.0, amp: 2.8, sharp: 1.7, mask_scale: 60.0}
+  hills: {scale: 35.0, amp: 2.2}
+  mounds: {cell: 11.0, amp: 0.6, radius: 4.0, mask_scale: 45.0}
+  detail: {scale: 6.0, amp: 0.18}           # snow smooths the micro-relief
+  micro: {scale: 1.2, amp: 0.02}
+  erosion: {k: 0.003, iters: 4, max_cut: 0.8, width_m: 1.5}
+  thermal: {talus_deg: 36, iters: 20}
+
+wetness: 0.0
+surfaces:
+  - {name: fresh_snow,  tex: "ph:snow_02",          tile: 5.0, phys: snow, base: 0.6}
+  - {name: wind_snow,   tex: "ph:snow_01",          tile: 6.0, phys: snow, base: 1.0,
+     rule: {noise: {key: s_ws6, scale: 25.0, lo: -0.1, hi: 0.4}}}
+  - {name: dirty_snow,  tex: "ph:snow_04",          tile: 4.0, phys: snow, base: 1.3,
+     rule: {noise: {key: s_ds6, scale: 14.0, lo: 0.0, hi: 0.45}, slope: [3, 9]}}   # under trees / thin snow
+  - {name: rock_snow,   tex: "ph:rocks_ground_04",  tile: 4.0, phys: rock, base: 1.8,
+     rule: {slope: [22, 30]}}
+water: {ponds: 3, pond_radius: [6, 10], pond_depth: [0.5, 1.0], puddles: 10, puddle_radius: [1.0, 2.5], puddle_depth: [0.06, 0.2], frozen: true, shore_layer: 3, ice_opacity: 0.6}  # frozen tarns and iced puddles; dark rocky bed shows through clear ice
+
+routes: {width: [3.0, 5.0], slope_ref: 10.0, max_slope: 22.0, noise_cost: 2.5, verify_max_slope: 26.0}
+rock_embed: [0.3, 0.55]
+dynamic: {logs: true, rock_max_m: 0.6}
+groundcover_chunk: 15.0
+
+layers:
+  - name: trees
+    density_per_ha: 400
+    species: {Eastern_Hemlock: 1.0, Douglas_Fir: 0.8, White_Pine: 0.25}
+    species_patch: 30.0
+    clump: {scale: 22.0, lo: -0.5, hi: 0.0, floor: 0.3}
+    env: {slope: [28, 36, -1]}
+    spacing: 0.35
+    corridor_factor: 0.02
+    goal_clear: 4.0
+    oversample: 15
+  - name: saplings
+    density_per_ha: 180
+    species: {Douglas_Fir: 1.0, Eastern_Hemlock: 0.8}
+    scale: [0.3, 0.55]
+    clump: {scale: 14.0, lo: -0.3, hi: 0.3, floor: 0.2}
+    spacing: 0.5
+    corridor_factor: 0.05
+    oversample: 12
+  - name: boulders
+    density_per_ha: 20
+    species: {boulder_01: 1, ms_xbkgdbu: 1, ms_xbkndhe: 1, ms_xbnjbc3: 0.6}
+    clump: {scale: 20.0, lo: -0.1, hi: 0.4, floor: 0.15}
+    spacing: 1.0
+    corridor_factor: 0.1
+    oversample: 20
+  - name: rocks
+    density_per_ha: 40
+    species: {ms_xbkgcc1: 1, ms_xbkgcfh: 1, ms_xb5gbjo: 1, ms_xbkndde: 1, ms_xbrgfar: 1}
+    clump: {scale: 14.0, lo: -0.2, hi: 0.4, floor: 0.2}
+    spacing: 1.0
+    corridor_factor: 0.2
+    oversample: 12
+  - name: logs                  # windthrow / deadfall, often across the corridor
+    density_per_ha: 22
+    species: {dead_tree_trunk: 1.2, dead_tree_trunk_02: 1.0, tree_stump_01: 0.6, tree_stump_02: 0.6, pine_roots_a: 0.4, root_cluster_01: 0.3}
+    clump: {scale: 25.0, lo: -0.3, hi: 0.3, floor: 0.3}
+    spacing: 0.9
+    corridor_factor: 0.25
+    oversample: 30
+  - name: shrubs                # common juniper (evergreen, stays visible above the snow)
+    density_per_ha: 90
+    species: {Juniper: 1.0}
+    clump: {scale: 16.0, lo: -0.1, hi: 0.4, floor: 0.1}
+    spacing: 0.8
+    corridor_factor: 0.08
+    oversample: 15
+  - name: debris
+    density_per_ha: 90
+    species: {dry_branches_medium_01_a: 1, dry_branches_medium_01_b: 1.2, dry_branches_medium_01_c: 1.2}
+    clump: {scale: 22.0, lo: -0.2, hi: 0.4, floor: 0.3}
+    spacing: 0.8
+    corridor_factor: 0.6
+    oversample: 6
+  - name: cones_needles         # litter that falls onto the snow under conifers
+    groundcover: true
+    density_per_100m2: 2.0
+    species: {fallcluster1: 1, fallcluster2: 1}
+    clump: {scale: 8.0, lo: 0.1, hi: 0.5}
+    corridor_factor: 1.0
+  - name: stones
+    groundcover: true
+    density_per_100m2: 2.0
+    species: {ms_xb5ebhf: 1, ms_xb5lch2: 1, namaqualand_stones_01_a: 1, rock_small_01: 1}
+    clump: {scale: 10.0, lo: 0.0, hi: 0.5}
+    env: {slope: [12, 22]}
+    corridor_factor: 1.0
+
+skirt_trees:
+  count: 320
+  extent: 70.0
+  species: [Eastern_Hemlock, Douglas_Fir, White_Pine]
+
+lighting:
+  hdri: snow_field_puresky
+  dome_intensity: 700.0
+  dome_tint: [0.95, 0.98, 1.05]
+  sun_intensity: 700.0
+  sun_angle: 3.0                # thin high overcast: soft shadows
+  sun_kelvin: 6200
+  sun_elevation: 20.0           # low winter sun
+  sun_azimuth: 160.0
+
+render_settings:
+  /rtx/raytracing/fractionalCutoutOpacity: true   # see-through clear ice
+  /rtx/fog/enabled: true
+  /rtx/fog/fogColor: [0.86, 0.89, 0.94]
+  /rtx/fog/fogColorIntensity: 1.0
+  /rtx/fog/fogStartDist: 25.0
+  /rtx/fog/fogEndDist: 400.0
+  /rtx/fog/fogDistanceDensity: 0.3
+  /rtx/fog/fogZup: true
+  /rtx/fog/fogStartHeight: -10.0
+  /rtx/fog/fogHeightDensity: 0.15
+  /rtx/fog/fogHeightFalloff: 0.04
+  /rtx/post/tonemap/op: 4
+  /rtx/post/tonemap/filmIso: 80.0
+
+# negative obstacles (dry holes carved into the terrain mesh, no water): snow-covered potholes and a frozen drainage ditch.
+# They collide like the ground and are marked occupied in nav/occupancy.png. See tools/negative_obstacles.py
+negative_obstacles:
+  potholes: 3
+  pothole_radius: [0.6, 1.4]
+  pothole_depth: [0.35, 0.8]
+  ditches: 1
+  ditch_length: [4.0, 9.0]
+  ditch_width: [0.8, 1.6]
+  ditch_depth: [0.4, 1.0]
+  route_offset: [0.0, 4.0]
+  spacing: 10.0

@@ -1,0 +1,179 @@
+name: w1_subtropical_wet
+title: "Dense Subtropical Forest - Wet, Overcast"
+# Plant community: East-Asian subtropical moist evergreen forest (south China / southern Japan): broadleaf
+# evergreen + windmill palm canopy, tree ferns and wild banana in moist ravines, bamboo clumps, fern-dominated
+# understory (ferns are a dominant understory component in subtropical Chinese evergreen broadleaf forest).
+seed: 1001
+
+spawn: {xy: [-42.0, -40.0], size: 10.0, yaw_deg: 40.0}
+goals: [[44.0, 40.0], [50.0, -20.0], [-16.0, 50.0], [4.0, 2.0], [-50.0, 18.0], [20.0, -50.0]]
+
+terrain:
+  size: 120.0
+  res: 0.25
+  relief: 0.62                # global relief factor: gentle, robot-safe undulation (slope p95 ~ 8-11 deg)
+  chunks: 8
+  skirt: 40.0
+  skirt_res: 2.0
+  skirt_rise: 3.0
+  skirt_far: 400.0
+  far_rise: 18.0
+  warp_scale: 70.0
+  warp_strength: 18.0
+  base: {scale: 110.0, amp: 5.0}
+  ridged: {scale: 55.0, amp: 2.2, sharp: 2.0, mask_scale: 80.0}
+  hills: {scale: 38.0, amp: 2.4}
+  mounds: {cell: 10.0, amp: 1.0, radius: 3.5, mask_scale: 45.0, depression_bias: -0.1}
+  detail: {scale: 6.0, amp: 0.22}
+  micro: {scale: 0.9, amp: 0.04}
+  erosion: {k: 0.003, iters: 4, max_cut: 0.8, width_m: 1.2}
+  thermal: {talus_deg: 38, iters: 15}
+
+wetness: 0.6
+surfaces:
+  - {name: forest_floor, tex: "ph:forest_leaves_02", tile: 3.5, phys: wet_soil, base: 0.6, wet: 0.8}
+  - {name: mud,          tex: "ph:brown_mud_02",     tile: 4.0, phys: mud, base: 1.5, wet: 1.0,
+     rule: {wet: [0.25, 0.6], noise: {key: s_mud, scale: 18.0, lo: -0.4, hi: 0.2}}}
+  - {name: wet_grass,    tex: "ms:xbrffjd",          tile: 4.0, phys: grass, base: 1.0, wet: 0.7,
+     rule: {noise: {key: s_wgrass, scale: 30.0, lo: 0.05, hi: 0.45}, slope: [10, 18, -1]}}
+  - {name: moss_bank,    tex: "ph:forest_ground_04", tile: 4.0, phys: wet_soil, base: 1.3, wet: 0.6,
+     rule: {slope: [12, 22]}}
+
+water: {ponds: 3, pond_radius: [5, 8], pond_depth: [0.6, 1.1], puddles: 18, puddle_radius: [1.0, 2.5], puddle_depth: [0.08, 0.25], shore_layer: 1, color: [0.42, 0.40, 0.30], murk_depth: 0.2}  # rain-fed ponds in hollows, puddles on tracks
+routes: {width: [3.0, 5.0], slope_ref: 10.0, max_slope: 22.0, noise_cost: 2.5, verify_max_slope: 26.0}
+rock_embed: [0.2, 0.45]
+dynamic: {logs: true, rock_max_m: 0.6}
+groundcover_chunk: 15.0
+
+layers:
+  - name: trees              # canopy + subcanopy stems (research: 3,600-5,900 stems/ha DBH>=1 cm incl. understory)
+    density_per_ha: 450
+    species: {Windmill_Palm: 1.2, Kousa_Dogwood: 1.0, Japanese_Maple: 0.6, Australian_Tree_Fern: 0.8}
+    species_patch: 30.0
+    species_contrast: 2.0
+    clump: {scale: 30.0, lo: -0.6, hi: -0.1, floor: 0.25}   # mostly closed, a few light gaps
+    spacing: 0.3
+    corridor_factor: 0.03
+    slope_max: 32
+    goal_clear: 5.0
+    oversample: 12
+  - name: ravine_plants      # tree ferns + wild banana (Musa basjoo) concentrate along wet drainage lines
+    density_per_ha: 160
+    species: {Australian_Tree_Fern: 1.0, Japanese_Fiber_Banana: 0.9}
+    species_patch: 15.0
+    env: {wet: [0.1, 0.45]}
+    clump: {scale: 15.0, lo: -0.3, hi: 0.2, floor: 0.2}
+    spacing: 0.6
+    corridor_factor: 0.03
+    oversample: 25
+  - name: boulders
+    density_per_ha: 9
+    species: {rock_moss_set_01_rock01: 1, rock_moss_set_01_rock03: 1, rock_moss_set_01_rock04: 1, rock_moss_set_02_rock07: 1, rock_moss_set_02_rock10: 1, rock_moss_set_02_rock11: 1, rock_moss_set_02_rock13: 1}
+    clump: {scale: 25.0, lo: 0.0, hi: 0.5, floor: 0.1}
+    env: {slope: [6, 16]}
+    spacing: 1.2
+    corridor_factor: 0.05
+    oversample: 25
+  - name: rocks
+    density_per_ha: 14
+    species: {rock_moss_set_02_rock08: 1, rock_moss_set_02_rock09: 1, rock_moss_set_02_rock12: 1, ms_xbrgfep: 0.6, ms_xbsleem: 0.6}
+    clump: {scale: 20.0, lo: -0.1, hi: 0.5, floor: 0.15}
+    spacing: 1.1
+    corridor_factor: 0.15
+    oversample: 20
+  - name: logs
+    density_per_ha: 16
+    species: {dead_tree_trunk: 1.2, dead_tree_trunk_02: 1.0, tree_stump_01: 0.6, tree_stump_02: 0.6, root_cluster_01: 0.4, pine_roots_a: 0.4, pine_roots_b: 0.4, single_root: 0.5}
+    clump: {scale: 30.0, lo: -0.3, hi: 0.3, floor: 0.25}
+    spacing: 1.0
+    corridor_factor: 0.15
+    oversample: 30
+  - name: shrubs             # understory shrubs + bamboo clumps
+    density_per_ha: 1000
+    species: {Buddha_Belly_Bamboo: 1.0, Hydrangea: 0.6, Daphne: 0.8, Magnolia: 0.6, Privet: 0.6, Vibernum: 0.6}
+    species_patch: 20.0
+    clump: {scale: 18.0, lo: -0.5, hi: 0.1, floor: 0.3}
+    spacing: 0.6
+    corridor_factor: 0.12
+    oversample: 10
+  - name: solid_shrubs
+    density_per_ha: 60
+    species: {Holly: 1.0, Yew: 0.5, Boxwood: 0.4}
+    clump: {scale: 22.0, lo: -0.1, hi: 0.4, floor: 0.1}
+    spacing: 1.0
+    corridor_factor: 0.05
+    oversample: 20
+  - name: debris
+    density_per_ha: 110
+    species: {dry_branches_medium_01_a: 1, dry_branches_medium_01_b: 1.2, dry_branches_medium_01_c: 1.2, ms_xbsfcgu: 0.5, ms_xbsfefc: 0.4, ms_xbshfee: 0.4, rock_07: 0.4}
+    clump: {scale: 25.0, lo: -0.2, hi: 0.4, floor: 0.25}
+    spacing: 0.9
+    corridor_factor: 0.6
+    oversample: 6
+  - name: ferns
+    groundcover: true
+    density_per_100m2: 70.0
+    species: {fern_02_a: 1, fern_02_b: 1, fern_02_c: 1, fern_02_d: 1, Japanese_Painted_Fern: 1.2}
+    clump: {scale: 12.0, lo: -0.3, hi: 0.3, floor: 0.08}
+    env: {slope: [26, 34, -1]}
+    corridor_factor: 0.35
+  - name: grass
+    groundcover: true
+    density_per_100m2: 20.0
+    species: {Grass_Short_A: 0.7, Grass_Short_B: 1.0, Grass_Short_C: 1.0}
+    clump: {scale: 16.0, lo: 0.0, hi: 0.45}
+    env: {slope: [12, 20, -1], wet: [0.6, 0.9, -1]}
+    corridor_factor: 0.8
+  - name: litter
+    groundcover: true
+    density_per_100m2: 8.0
+    species: {fallcluster1: 1, fallcluster2: 1, oakfall1: 0.7}
+    clump: {scale: 9.0, lo: -0.1, hi: 0.4, floor: 0.2}
+    corridor_factor: 1.0
+  - name: small_roots
+    groundcover: true
+    density_per_100m2: 0.6
+    species: {root_cluster_02_b: 1, root_cluster_02_d: 1, root_cluster_02_f: 1}
+    clump: {scale: 15.0, lo: 0.0, hi: 0.5}
+    corridor_factor: 0.5
+
+skirt_trees:
+  count: 320
+  extent: 70.0
+  species: [Windmill_Palm, Kousa_Dogwood, Japanese_Maple, Australian_Tree_Fern]
+
+lighting:
+  hdri: kloofendal_overcast_puresky
+  dome_intensity: 1100.0
+  sun_intensity: 500.0
+  sun_angle: 4.0              # very soft shadows (overcast)
+  sun_kelvin: 6800
+  sun_elevation: 55.0
+  sun_azimuth: 200.0
+
+render_settings:
+  /rtx/fog/enabled: true
+  /rtx/fog/fogColor: [0.72, 0.76, 0.78]
+  /rtx/fog/fogColorIntensity: 1.0
+  /rtx/fog/fogStartDist: 15.0
+  /rtx/fog/fogEndDist: 350.0
+  /rtx/fog/fogDistanceDensity: 0.18
+  /rtx/fog/fogZup: true
+  /rtx/fog/fogStartHeight: 0.0
+  /rtx/fog/fogHeightDensity: 0.12
+  /rtx/fog/fogHeightFalloff: 0.05
+  /rtx/post/tonemap/op: 4
+  /rtx/post/tonemap/filmIso: 100.0
+
+# negative obstacles (dry holes carved into the terrain mesh, no water): washouts and erosion ditches from heavy rain.
+# They collide like the ground and are marked occupied in nav/occupancy.png. See tools/negative_obstacles.py
+negative_obstacles:
+  potholes: 5
+  pothole_radius: [0.6, 1.4]
+  pothole_depth: [0.35, 0.8]
+  ditches: 2
+  ditch_length: [4.0, 9.0]
+  ditch_width: [0.8, 1.6]
+  ditch_depth: [0.4, 1.0]
+  route_offset: [0.0, 4.0]
+  spacing: 10.0

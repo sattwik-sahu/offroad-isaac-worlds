@@ -1,0 +1,8 @@
+<?xml version="1.0"?>
+<!-- Clearpath Warthog (W200) from the Jazzy clearpath_platform_description package (no attachments, no sensors:
+     sensors are added on the Isaac Sim side by tools/robot_ros2_setup.py). -->
+<robot name="warthog" xmlns:xacro="http://www.ros.org/wiki/xacro">
+  <xacro:include filename="$(find clearpath_platform_description)/urdf/common.urdf.xacro"/>
+  <xacro:include filename="$(find clearpath_platform_description)/urdf/w200/w200.urdf.xacro"/>
+  <xacro:w200 color="yellow"/>
+</robot>

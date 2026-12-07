@@ -1,0 +1,91 @@
+[project]
+site_name = "Off-road Isaac Worlds"
+site_description = "Procedural off-road navigation worlds for Isaac Sim 6.2, with ROS 2 Jazzy (pixi) robot bring-up"
+site_url = "https://sattwik-sahu.github.io/offroad-isaac-worlds/"
+repo_url = "https://github.com/sattwik-sahu/offroad-isaac-worlds"
+repo_name = "offroad-isaac-worlds"
+edit_uri = "edit/main/docs/"
+copyright = "Code: Apache-2.0. Third-party asset packs keep their own licences."
+nav = [
+  { "Home" = "index.md" },
+  { "Getting started" = "getting-started.md" },
+  { "Worlds" = [
+      { "The six worlds" = "worlds/index.md" },
+      { "Generating a world" = "worlds/generate.md" },
+      { "Negative obstacles" = "worlds/negative-obstacles.md" },
+      { "Collision model" = "worlds/collisions.md" },
+  ] },
+  { "ROS 2" = [
+      { "Pixi + Jazzy setup" = "ros2/pixi-setup.md" },
+      { "Spawn launch file" = "ros2/launch.md" },
+      { "Making a robot ROS 2 ready" = "ros2/robot-setup.md" },
+      { "Smoke test" = "ros2/smoke-test.md" },
+  ] },
+  { "Tutorial: Clearpath Warthog" = "tutorials/warthog.md" },
+  { "Validation" = "validation.md" },
+  { "Reference" = [
+      { "Tools" = "reference/tools.md" },
+      { "Repository layout" = "reference/layout.md" },
+      { "Troubleshooting" = "reference/troubleshooting.md" },
+  ] },
+]
+
+[project.theme]
+language = "en"
+features = [
+  "content.code.annotate",
+  "content.code.copy",
+  "content.tabs.link",
+  "content.tooltips",
+  "navigation.footer",
+  "navigation.indexes",
+  "navigation.instant",
+  "navigation.path",
+  "navigation.sections",
+  "navigation.tabs",
+  "navigation.top",
+  "navigation.tracking",
+  "search.highlight",
+  "toc.follow",
+]
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme: light)"
+scheme = "default"
+primary = "green"
+accent = "amber"
+toggle.icon = "lucide/sun"
+toggle.name = "Switch to dark mode"
+
+[[project.theme.palette]]
+media = "(prefers-color-scheme: dark)"
+scheme = "slate"
+primary = "green"
+accent = "amber"
+toggle.icon = "lucide/moon"
+toggle.name = "Switch to light mode"
+
+[project.markdown_extensions]
+abbr = {}
+admonition = {}
+attr_list = {}
+def_list = {}
+footnotes = {}
+md_in_html = {}
+tables = {}
+toc.permalink = true
+pymdownx.betterem = {}
+pymdownx.details = {}
+pymdownx.highlight.anchor_linenums = true
+pymdownx.highlight.line_spans = "__span"
+pymdownx.highlight.pygments_lang_class = true
+pymdownx.inlinehilite = {}
+pymdownx.keys = {}
+pymdownx.magiclink = {}
+pymdownx.mark = {}
+pymdownx.smartsymbols = {}
+pymdownx.superfences.custom_fences = [
+  { name = "mermaid", class = "mermaid", format = "pymdownx.superfences.fence_code_format" },
+]
+pymdownx.tabbed.alternate_style = true
+pymdownx.tasklist.custom_checkbox = true

@@ -1,0 +1,163 @@
+name: w5_scrubland_windy
+title: "Dense Rocky Scrubland - Variable Cloud, Windy"
+# Plant community: South-African Karoo / Namaqualand rocky shrubland. Low (<60 cm) dwarf shrubs dominate in dense
+# patches alternating with bare gravel; few tall shrubs; sweet-thorn (Vachellia karroo) thickets only along
+# drainage lines; naturalised Agave americana; quiver-tree deadwood; granite boulders and outcrops (klipkoppe).
+seed: 5005
+
+spawn: {xy: [-42.0, -42.0], size: 10.0, yaw_deg: 45.0}
+goals: [[44.0, 42.0], [50.0, -16.0], [-14.0, 50.0], [4.0, 4.0], [-50.0, 20.0], [22.0, -48.0]]
+
+terrain:
+  size: 120.0
+  res: 0.25
+  relief: 0.58                # global relief factor: gentle, robot-safe undulation (slope p95 ~ 8-11 deg)
+  chunks: 8
+  skirt: 40.0
+  skirt_res: 2.0
+  skirt_rise: 4.0
+  skirt_far: 400.0
+  far_rise: 30.0
+  warp_scale: 80.0
+  warp_strength: 20.0
+  base: {scale: 120.0, amp: 6.0}
+  ridged: {scale: 45.0, amp: 3.5, sharp: 1.7, mask_scale: 60.0}
+  hills: {scale: 35.0, amp: 2.0}
+  mounds: {cell: 12.0, amp: 0.5, radius: 4.0, mask_scale: 50.0}
+  detail: {scale: 6.0, amp: 0.25}
+  micro: {scale: 0.9, amp: 0.04}
+  erosion: {k: 0.0045, iters: 5, max_cut: 1.0, width_m: 1.3}   # eroded channels / dry washes
+  thermal: {talus_deg: 40, iters: 20}
+
+wetness: 0.0
+surfaces:
+  - {name: dry_soil, tex: "ms:xbnefgl",        tile: 4.0, phys: dry_soil, base: 0.6}
+  - {name: gravel,   tex: "ms:xbtfdf2",        tile: 3.5, phys: gravel, base: 1.0,
+     rule: {noise: {key: s_gr5, scale: 22.0, lo: -0.2, hi: 0.3}}}
+  - {name: sand,     tex: "ms:xbtfda2",        tile: 4.0, phys: sand, base: 1.6,
+     rule: {wet: [0.25, 0.55]}}                                     # sandy dry washes
+  - {name: rock,     tex: "ph:rock_ground",    tile: 5.0, phys: rock, base: 1.6,
+     rule: {slope: [18, 28]}}
+
+water: {ponds: 1, pond_radius: [5, 7], pond_depth: [0.35, 0.5], puddles: 2, puddle_radius: [1.0, 1.8], puddle_depth: [0.05, 0.12], shore_layer: 2, color: [0.58, 0.50, 0.36], murk_depth: 0.12}  # ephemeral pan in a dry wash
+routes: {width: [3.0, 5.0], slope_ref: 11.0, max_slope: 24.0, noise_cost: 2.5, verify_max_slope: 28.0}
+rock_embed: [0.2, 0.45]
+dynamic: {logs: true, rock_max_m: 0.6}
+groundcover_chunk: 15.0
+
+layers:
+  - name: thorn_trees         # Vachellia karroo thickets restricted to drainage lines
+    density_per_ha: 40
+    species: {Acacia: 1.0}
+    scale: [1.9, 2.8]
+    env: {wet: [0.15, 0.45]}
+    clump: {scale: 20.0, lo: -0.2, hi: 0.3, floor: 0.2}
+    spacing: 0.8
+    corridor_factor: 0.05
+    oversample: 40
+  - name: outcrops
+    density_per_ha: 7
+    species: {namaqualand_cliff_01: 1.0, rock_face_01: 0.6, rock_face_02: 0.6, ms_xcghcfe: 0.6, ms_xckjagi: 0.6, ms_xckifaf: 0.5}
+    env: {slope: [12, 22]}
+    clump: {scale: 30.0, lo: 0.0, hi: 0.5, floor: 0.1}
+    spacing: 1.2
+    corridor_factor: 0.0
+    oversample: 50
+  - name: boulders
+    density_per_ha: 60
+    species: {namaqualand_boulder_02: 1, namaqualand_boulder_03: 1, namaqualand_boulder_04: 1, boulder_01: 0.6, ms_xbkgdbu: 0.6, ms_xbnjbc3: 0.5}
+    clump: {scale: 18.0, lo: -0.1, hi: 0.4, floor: 0.15}
+    spacing: 0.9
+    corridor_factor: 0.1
+    oversample: 20
+  - name: rocks
+    density_per_ha: 130
+    species: {namaqualand_boulder_05: 1, namaqualand_boulder_06: 1, ms_xbkgcc1: 1, ms_xbkgcfh: 1, ms_xb5gbjo: 1, ms_xbrgfar: 1, ms_xbrgfjp: 1, ms_xbkndde: 1}
+    clump: {scale: 14.0, lo: -0.2, hi: 0.4, floor: 0.2}
+    spacing: 1.0
+    corridor_factor: 0.2
+    oversample: 12
+  - name: loose_rocks
+    density_per_ha: 80
+    species: {namaqualand_boulder_06: 1, namaqualand_boulder_05: 1, ms_xbrgfep: 1, ms_xbkgcfh: 1}
+    scale: [0.3, 0.5]
+    clump: {scale: 12.0, lo: -0.2, hi: 0.4, floor: 0.2}
+    spacing: 1.0
+    corridor_factor: 0.5
+    oversample: 12
+  - name: deadwood
+    density_per_ha: 12
+    species: {dead_quiver_trunk: 1.0, dead_tree_trunk: 0.8, tree_stump_02: 0.3, root_cluster_02_a: 0.4}
+    clump: {scale: 30.0, lo: -0.3, hi: 0.3, floor: 0.2}
+    spacing: 1.0
+    corridor_factor: 0.1
+    oversample: 30
+  - name: shrubs              # taller Karoo shrubs and succulents, dense patches vs bare ground
+    density_per_ha: 650
+    species: {wild_rooibos_bush_a: 1.0, wild_rooibos_bush_b: 1.0, wild_rooibos_bush_c: 1.0, ms_wk1ncbxja_VarA_LOD2: 0.6, ms_wk1ncbxja_VarE_LOD2: 0.3, shrub_02_a: 0.6, shrub_02_c: 0.6, Century: 0.2, Agave: 0.15}
+    species_patch: 18.0
+    clump: {scale: 16.0, lo: -0.05, hi: 0.25, power: 1.3}        # sharp bare / dense alternation
+    spacing: 0.6
+    corridor_factor: 0.08
+    oversample: 12
+  - name: debris
+    density_per_ha: 90
+    species: {dead_quiver_branch_01: 1, dead_quiver_branch_02: 1, dry_branches_medium_01_c: 0.6, namaqualand_boulders_01_a: 1, namaqualand_boulders_01_b: 1, namaqualand_rocks_01_a: 1, namaqualand_rocks_01_b: 1, namaqualand_rocks_01_d: 1}
+    clump: {scale: 20.0, lo: -0.2, hi: 0.4, floor: 0.25}
+    spacing: 0.9
+    corridor_factor: 0.6
+    oversample: 6
+  - name: dwarf_shrubs        # <60 cm dwarf shrubland (dominant growth form), no physics
+    groundcover: true
+    density_per_100m2: 45.0
+    species: {shrub_03_a: 1, shrub_03_b: 1, shrub_04_c: 1, shrub_04_d: 1, ms_uddmcgbia_VarA_LOD1: 0.7, ms_uddmcgbia_VarF_LOD1: 0.7}
+    clump: {scale: 16.0, lo: -0.05, hi: 0.25, floor: 0.04}
+    corridor_factor: 0.6
+  - name: stones
+    groundcover: true
+    density_per_100m2: 10.0
+    species: {namaqualand_stones_01_a: 1, namaqualand_stones_01_b: 1, namaqualand_stones_01_c: 1, namaqualand_stones_01_d: 1, namaqualand_stones_01_e: 1, ms_xb5ecaf: 0.3, ms_xb5hdjg: 0.3, ms_xb5lch2: 0.3}
+    clump: {scale: 10.0, lo: -0.2, hi: 0.4, floor: 0.2}
+    corridor_factor: 1.0
+
+skirt_trees:
+  count: 120
+  extent: 70.0
+  species: [Acacia, wild_rooibos_bush_a, ms_wk1ncbxja_VarC_LOD2]
+
+lighting:
+  hdri: kloofendal_48d_partly_cloudy_puresky
+  dome_intensity: 900.0
+  sun_intensity: 2000.0
+  sun_angle: 0.53
+  sun_kelvin: 5600
+  sun_elevation: 48.0
+  sun_azimuth: 300.0
+  cloud_shadows: {coverage: 0.45, opacity: 0.85, tile_size: 400.0, height: 250.0, wind_speed: 9.0, wind_dir_deg: 35.0}
+
+render_settings:
+  /rtx/fog/enabled: true
+  /rtx/fog/fogColor: [0.84, 0.80, 0.74]
+  /rtx/fog/fogColorIntensity: 1.0
+  /rtx/fog/fogStartDist: 60.0
+  /rtx/fog/fogEndDist: 900.0
+  /rtx/fog/fogDistanceDensity: 0.1
+  /rtx/fog/fogZup: true
+  /rtx/fog/fogStartHeight: -10.0
+  /rtx/fog/fogHeightDensity: 0.06
+  /rtx/fog/fogHeightFalloff: 0.03
+  /rtx/post/tonemap/op: 4
+  /rtx/post/tonemap/filmIso: 100.0
+
+# negative obstacles (dry holes carved into the terrain mesh, no water): dongas (erosion gullies) and burrows.
+# They collide like the ground and are marked occupied in nav/occupancy.png. See tools/negative_obstacles.py
+negative_obstacles:
+  potholes: 4
+  pothole_radius: [0.6, 1.4]
+  pothole_depth: [0.35, 0.8]
+  ditches: 3
+  ditch_length: [4.0, 9.0]
+  ditch_width: [0.8, 1.6]
+  ditch_depth: [0.4, 1.0]
+  route_offset: [0.0, 4.0]
+  spacing: 10.0

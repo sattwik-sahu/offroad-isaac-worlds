@@ -1,0 +1,173 @@
+name: w4_forest_trail_fog
+title: "Mixed Forest Trail - Foggy, Low Light"
+# Plant community: north-eastern hemlock - northern hardwood forest (eastern hemlock with sugar/red maple, beech,
+# yellow/grey birch, white pine emergent, aspen in gaps); hobblebush (Viburnum), Canada yew, serviceberry understory;
+# wood-fern layer; abundant coarse woody debris and exposed roots. Closed canopy (~450 trees/ha + saplings).
+seed: 4004
+
+spawn: {xy: [-44.0, -40.0], size: 10.0, yaw_deg: 35.0}
+goals: [[44.0, 42.0], [48.0, -24.0], [-20.0, 48.0], [2.0, 6.0], [-50.0, 24.0], [20.0, -48.0]]
+
+terrain:
+  size: 120.0
+  res: 0.25
+  relief: 0.7                # global relief factor: gentle, robot-safe undulation (slope p95 ~ 8-11 deg)
+  chunks: 8
+  skirt: 40.0
+  skirt_res: 2.0
+  skirt_rise: 3.0
+  skirt_far: 400.0
+  far_rise: 20.0
+  warp_scale: 70.0
+  warp_strength: 16.0
+  base: {scale: 120.0, amp: 5.0}
+  hills: {scale: 40.0, amp: 2.0}
+  mounds: {cell: 9.0, amp: 0.7, radius: 3.0, mask_scale: 40.0, depression_bias: -0.05}
+  detail: {scale: 5.0, amp: 0.25}
+  micro: {scale: 0.8, amp: 0.05}
+  erosion: {k: 0.0035, iters: 5, max_cut: 0.9, width_m: 1.0}   # drainage channels
+  thermal: {talus_deg: 38, iters: 15}
+
+wetness: 0.4
+surfaces:
+  - {name: forest_floor, tex: "ph:forest_floor",          tile: 3.5, phys: soil, base: 0.6, wet: 0.6}
+  - {name: grassy,       tex: "ms:xbklfix",               tile: 4.0, phys: grass, base: 1.0, wet: 0.5,
+     rule: {noise: {key: s_g4, scale: 28.0, lo: 0.1, hi: 0.5}, slope: [8, 15, -1]}}
+  - {name: gravel,       tex: "ph:leaf_scattered_gravel", tile: 3.0, phys: gravel, base: 1.2, wet: 0.5,
+     rule: {slope: [14, 22], noise: {key: s_gr4, scale: 18.0, lo: -0.2, hi: 0.3}}}
+  - {name: mud,          tex: "ph:brown_mud_leaves_01",   tile: 4.0, phys: mud, base: 1.6, wet: 1.0,
+     rule: {wet: [0.3, 0.6]}}
+
+water: {ponds: 2, pond_radius: [5, 8], pond_depth: [0.6, 1.0], puddles: 20, puddle_radius: [1.0, 2.5], puddle_depth: [0.08, 0.25], shore_layer: 3, color: [0.36, 0.30, 0.20], murk_depth: 0.15}  # tannin-stained forest pools, muddy trail puddles
+routes: {width: [2.5, 4.0], slope_ref: 10.0, max_slope: 22.0, noise_cost: 3.0, verify_max_slope: 26.0}
+rock_embed: [0.2, 0.45]
+dynamic: {logs: true, rock_max_m: 0.6}
+groundcover_chunk: 15.0
+
+layers:
+  - name: trees
+    density_per_ha: 450
+    species: {Eastern_Hemlock: 1.0, Gray_Birch: 0.8, American_Beech: 0.8, Red_Maple: 0.3, Sugar_Maple: 0.2, White_Pine: 0.35, Largetooth_Aspen: 0.25}
+    species_patch: 25.0
+    clump: {scale: 28.0, lo: -0.6, hi: -0.1, floor: 0.3}
+    spacing: 0.35
+    corridor_factor: 0.0          # the trail stays open; crowns overhang it naturally
+    goal_clear: 4.0
+    oversample: 15
+  - name: saplings
+    density_per_ha: 220
+    species: {Service_Berry: 0.8, Eastern_Hemlock: 0.6, American_Beech: 0.4}
+    scale: [0.35, 0.6]
+    clump: {scale: 15.0, lo: -0.3, hi: 0.3, floor: 0.2}
+    spacing: 0.5
+    corridor_factor: 0.05
+    oversample: 12
+  - name: boulders
+    density_per_ha: 10
+    species: {rock_moss_set_01_rock02: 1, rock_moss_set_01_rock05: 1, rock_moss_set_01_rock06: 1, rock_moss_set_02_rock10: 1, rock_moss_set_02_rock11: 1}
+    clump: {scale: 25.0, lo: 0.0, hi: 0.5, floor: 0.1}
+    spacing: 1.2
+    corridor_factor: 0.05
+    oversample: 25
+  - name: rocks
+    density_per_ha: 15
+    species: {rock_moss_set_02_rock08: 1, rock_moss_set_02_rock09: 1, rock_moss_set_02_rock12: 1}
+    scale: [0.4, 0.9]
+    clump: {scale: 18.0, lo: -0.1, hi: 0.5, floor: 0.15}
+    spacing: 1.0
+    corridor_factor: 0.2
+    oversample: 20
+  - name: logs                    # abundant coarse woody debris, some lying across the trail
+    density_per_ha: 28
+    species: {dead_tree_trunk: 1.2, dead_tree_trunk_02: 1.0, tree_stump_01: 0.6, tree_stump_02: 0.6, root_cluster_01: 0.4, pine_roots_a: 0.4, pine_roots_b: 0.4, single_root: 0.6}
+    clump: {scale: 25.0, lo: -0.3, hi: 0.3, floor: 0.3}
+    spacing: 0.9
+    corridor_factor: 0.25
+    oversample: 30
+  - name: shrubs
+    density_per_ha: 450
+    species: {Vibernum: 1.0, Blue_Berry_Elder: 0.4}
+    clump: {scale: 16.0, lo: -0.4, hi: 0.2, floor: 0.2}
+    spacing: 0.7
+    corridor_factor: 0.08
+    oversample: 10
+  - name: solid_shrubs
+    density_per_ha: 40
+    species: {Yew: 1.0}
+    clump: {scale: 20.0, lo: -0.1, hi: 0.4, floor: 0.1}
+    spacing: 0.9
+    corridor_factor: 0.05
+    oversample: 20
+  - name: debris
+    density_per_ha: 140
+    species: {dry_branches_medium_01_a: 1, dry_branches_medium_01_b: 1.2, dry_branches_medium_01_c: 1.2, ms_xbsfcgu: 0.4, rock_07: 0.4}
+    clump: {scale: 22.0, lo: -0.2, hi: 0.4, floor: 0.3}
+    spacing: 0.8
+    corridor_factor: 0.7
+    oversample: 6
+  - name: ferns
+    groundcover: true
+    density_per_100m2: 55.0
+    species: {fern_02_a: 1, fern_02_b: 1, fern_02_c: 1, fern_02_d: 1}
+    clump: {scale: 11.0, lo: -0.3, hi: 0.3, floor: 0.08}
+    corridor_factor: 0.25
+  - name: grass
+    groundcover: true
+    density_per_100m2: 12.0
+    species: {Grass_Short_A: 0.7, Grass_Short_B: 1.0, Grass_Short_C: 1.0}
+    clump: {scale: 14.0, lo: 0.0, hi: 0.45}
+    env: {slope: [12, 20, -1]}
+    corridor_factor: 0.9
+  - name: litter
+    groundcover: true
+    density_per_100m2: 10.0
+    species: {fallcluster1: 1, fallcluster2: 1, oakfall1: 0.7}
+    clump: {scale: 9.0, lo: -0.1, hi: 0.4, floor: 0.25}
+    corridor_factor: 1.0
+  - name: small_roots
+    groundcover: true
+    density_per_100m2: 1.2
+    species: {root_cluster_02_b: 1, root_cluster_02_d: 1, root_cluster_02_f: 1}
+    clump: {scale: 14.0, lo: 0.0, hi: 0.5}
+    corridor_factor: 1.2
+
+skirt_trees:
+  count: 320
+  extent: 70.0
+  species: [Eastern_Hemlock, Gray_Birch, American_Beech, White_Pine]
+
+lighting:
+  hdri: kloofendal_misty_morning_puresky
+  dome_intensity: 650.0
+  sun_intensity: 250.0
+  sun_angle: 6.0              # diffuse, almost no shadow
+  sun_kelvin: 5200
+  sun_elevation: 22.0
+  sun_azimuth: 120.0
+
+render_settings:              # visibility ~40-70 m
+  /rtx/fog/enabled: true
+  /rtx/fog/fogColor: [0.70, 0.72, 0.74]
+  /rtx/fog/fogColorIntensity: 1.0
+  /rtx/fog/fogStartDist: 2.0
+  /rtx/fog/fogEndDist: 80.0
+  /rtx/fog/fogDistanceDensity: 0.9
+  /rtx/fog/fogZup: true
+  /rtx/fog/fogStartHeight: -10.0
+  /rtx/fog/fogHeightDensity: 0.5
+  /rtx/fog/fogHeightFalloff: 0.06
+  /rtx/post/tonemap/op: 4
+  /rtx/post/tonemap/filmIso: 100.0
+
+# negative obstacles (dry holes carved into the terrain mesh, no water): root pits from wind-thrown trees and drainage ditches.
+# They collide like the ground and are marked occupied in nav/occupancy.png. See tools/negative_obstacles.py
+negative_obstacles:
+  potholes: 5
+  pothole_radius: [0.6, 1.4]
+  pothole_depth: [0.35, 0.8]
+  ditches: 2
+  ditch_length: [4.0, 9.0]
+  ditch_width: [0.8, 1.6]
+  ditch_depth: [0.4, 1.0]
+  route_offset: [0.0, 4.0]
+  spacing: 10.0

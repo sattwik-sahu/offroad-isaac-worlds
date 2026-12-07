@@ -1,0 +1,3033 @@
+{
+ "American_Beech": {
+  "name": "American_Beech",
+  "file": "assets/lib/vegetation/American_Beech.usda",
+  "cls": "tree",
+  "phys": "wood",
+  "height": 5.973,
+  "radius": 2.127,
+  "size": [
+   4.093,
+   4.006,
+   5.974
+  ],
+  "source": "../../Assets/Vegetation/Trees/American_Beech.usd",
+  "texture_fixes": 0,
+  "trunk_r": 0.135,
+  "trunk_xy": [
+   -0.031,
+   0.0
+  ]
+ },
+ "Largetooth_Aspen": {
+  "name": "Largetooth_Aspen",
+  "file": "assets/lib/vegetation/Largetooth_Aspen.usda",
+  "cls": "tree",
+  "phys": "wood",
+  "height": 7.888,
+  "radius": 2.649,
+  "size": [
+   5.095,
+   5.195,
+   7.89
+  ],
+  "source": "../../Assets/Vegetation/Trees/Largetooth_Aspen.usd",
+  "texture_fixes": 0,
+  "trunk_r": 0.187,
+  "trunk_xy": [
+   -0.001,
+   -0.007
+  ]
+ },
+ "Gray_Birch": {
+  "name": "Gray_Birch",
+  "file": "assets/lib/vegetation/Gray_Birch.usda",
+  "cls": "tree",
+  "phys": "wood",
+  "height": 3.329,
+  "radius": 1.379,
+  "size": [
+   2.672,
+   2.563,
+   3.332
+  ],
+  "source": "../../Assets/Vegetation/Trees/Gray_Birch.usd",
+  "texture_fixes": 0,
+  "trunk_r": 0.051,
+  "trunk_xy": [
+   0.004,
+   -0.01
+  ]
+ },
+ "Red_Maple": {
+  "name": "Red_Maple",
+  "file": "assets/lib/vegetation/Red_Maple.usda",
+  "cls": "tree",
+  "phys": "wood",
+  "height": 10.14,
+  "radius": 6.337,
+  "size": [
+   12.354,
+   11.466,
+   10.844
+  ],
+  "source": "../../Assets/Vegetation/Trees/Red_Maple.usd",
+  "texture_fixes": 0,
+  "trunk_r": 0.456,
+  "trunk_xy": [
+   0.585,
+   0.623
+  ]
+ },
+ "Sugar_Maple": {
+  "name": "Sugar_Maple",
+  "file": "assets/lib/vegetation/Sugar_Maple.usda",
+  "cls": "tree",
+  "phys": "wood",
+  "height": 12.687,
+  "radius": 5.16,
+  "size": [
+   9.145,
+   9.59,
+   13.032
+  ],
+  "source": "../../Assets/Vegetation/Trees/Sugar_Maple.usd",
+  "texture_fixes": 0,
+  "trunk_r": 0.339,
+  "trunk_xy": [
+   0.0,
+   0.006
+  ]
+ },
+ "Black_Oak": {
+  "name": "Black_Oak",
+  "file": "assets/lib/vegetation/Black_Oak.usda",
+  "cls": "tree",
+  "phys": "wood",
+  "height": 19.739,
+  "radius": 13.79,
+  "size": [
+   25.424,
+   24.067,
+   19.739
+  ],
+  "source": "../../Assets/Vegetation/Trees/Black_Oak.usd",
+  "texture_fixes": 0,
+  "trunk_r": 0.6,
+  "trunk_xy": [
+   -0.056,
+   0.052
+  ]
+ },
+ "Scarlet_Oak": {
+  "name": "Scarlet_Oak",
+  "file": "assets/lib/vegetation/Scarlet_Oak.usda",
+  "cls": "tree",
+  "phys": "wood",
+  "height": 12.409,
+  "radius": 5.507,
+  "size": [
+   10.41,
+   10.258,
+   12.753
+  ],
+  "source": "../../Assets/Vegetation/Trees/Scarlet_Oak.usd",
+  "texture_fixes": 0,
+  "trunk_r": 0.341,
+  "trunk_xy": [
+   0.0,
+   0.006
+  ]
+ },
+ "Shumard_Oak": {
+  "name": "Shumard_Oak",
+  "file": "assets/lib/vegetation/Shumard_Oak.usda",
+  "cls": "tree",
+  "phys": "wood",
+  "height": 10.899,
+  "radius": 5.619,
+  "size": [
+   10.301,
+   10.466,
+   11.438
+  ],
+  "source": "../../Assets/Vegetation/Trees/Shumard_Oak.usd",
+  "texture_fixes": 0,
+  "trunk_r": 0.322,
+  "trunk_xy": [
+   0.002,
+   0.001
+  ]
+ },
+ "White_Ash": {
+  "name": "White_Ash",
+  "file": "assets/lib/vegetation/White_Ash.usda",
+  "cls": "tree",
+  "phys": "wood",
+  "height": 9.558,
+  "radius": 4.057,
+  "size": [
+   7.618,
+   7.632,
+   9.559
+  ],
+  "source": "../../Assets/Vegetation/Trees/White_Ash.usd",
+  "texture_fixes": 0,
+  "trunk_r": 0.162,
+  "trunk_xy": [
+   -0.0,
+   0.001
+  ]
+ },
+ "Honey_Locust": {
+  "name": "Honey_Locust",
+  "file": "assets/lib/vegetation/Honey_Locust.usda",
+  "cls": "tree",
+  "phys": "wood",
+  "height": 8.198,
+  "radius": 3.773,
+  "size": [
+   6.785,
+   6.993,
+   8.198
+  ],
+  "source": "../../Assets/Vegetation/Trees/Honey_Locust.usd",
+  "texture_fixes": 0,
+  "trunk_r": 0.154,
+  "trunk_xy": [
+   -0.0,
+   0.001
+  ]
+ },
+ "Hawthorn": {
+  "name": "Hawthorn",
+  "file": "assets/lib/vegetation/Hawthorn.usda",
+  "cls": "tree",
+  "phys": "wood",
+  "height": 8.602,
+  "radius": 6.642,
+  "size": [
+   9.473,
+   7.202,
+   8.611
+  ],
+  "source": "../../Assets/Vegetation/Trees/Hawthorn.usd",
+  "texture_fixes": 0,
+  "trunk_r": 0.217,
+  "trunk_xy": [
+   0.011,
+   -0.001
+  ]
+ },
+ "Common_Apple": {
+  "name": "Common_Apple",
+  "file": "assets/lib/vegetation/Common_Apple.usda",
+  "cls": "tree",
+  "phys": "wood",
+  "height": 5.591,
+  "radius": 3.106,
+  "size": [
+   5.863,
+   5.233,
+   5.591
+  ],
+  "source": "../../Assets/Vegetation/Trees/Common_Apple.usd",
+  "texture_fixes": 0,
+  "trunk_r": 0.166,
+  "trunk_xy": [
+   0.0,
+   0.0
+  ]
+ },
+ "Siberian_Crab_Apple": {
+  "name": "Siberian_Crab_Apple",
+  "file": "assets/lib/vegetation/Siberian_Crab_Apple.usda",
+  "cls": "tree",
+  "phys": "wood",
+  "height": 6.033,
+  "radius": 4.205,
+  "size": [
+   7.966,
+   7.852,
+   6.033
+  ],
+  "source": "../../Assets/Vegetation/Trees/Siberian_Crab_Apple.usd",
+  "texture_fixes": 0,
+  "trunk_r": 0.103,
+  "trunk_xy": [
+   -0.0,
+   0.001
+  ]
+ },
+ "Elm_Sapling": {
+  "name": "Elm_Sapling",
+  "file": "assets/lib/vegetation/Elm_Sapling.usda",
+  "cls": "tree",
+  "phys": "wood",
+  "height": 3.087,
+  "radius": 0.964,
+  "size": [
+   1.742,
+   1.75,
+   3.087
+  ],
+  "source": "../../Assets/Vegetation/Trees/Elm_Sapling.usd",
+  "texture_fixes": 0,
+  "trunk_r": 0.048,
+  "trunk_xy": [
+   -0.0,
+   0.002
+  ]
+ },
+ "Dogwood": {
+  "name": "Dogwood",
+  "file": "assets/lib/vegetation/Dogwood.usda",
+  "cls": "tree",
+  "phys": "wood",
+  "height": 3.421,
+  "radius": 1.69,
+  "size": [
+   3.117,
+   3.026,
+   3.427
+  ],
+  "source": "../../Assets/Vegetation/Trees/Dogwood.usd",
+  "texture_fixes": 0,
+  "trunk_r": 0.052,
+  "trunk_xy": [
+   -0.009,
+   0.001
+  ]
+ },
+ "Japanese_Flame": {
+  "name": "Japanese_Flame",
+  "file": "assets/lib/vegetation/Japanese_Flame.usda",
+  "cls": "tree",
+  "phys": "wood",
+  "height": 4.682,
+  "radius": 4.252,
+  "size": [
+   7.328,
+   7.745,
+   4.698
+  ],
+  "source": "../../Assets/Vegetation/Plant_Tropical/Japanese_Flame.usd",
+  "texture_fixes": 0,
+  "trunk_r": 0.237,
+  "trunk_xy": [
+   -0.056,
+   -0.035
+  ]
+ },
+ "Cuban_Royal_Palm": {
+  "name": "Cuban_Royal_Palm",
+  "file": "assets/lib/vegetation/Cuban_Royal_Palm.usda",
+  "cls": "tree",
+  "phys": "wood",
+  "height": 7.807,
+  "radius": 3.594,
+  "size": [
+   7.06,
+   6.367,
+   7.807
+  ],
+  "source": "../../Assets/Vegetation/Plant_Tropical/Cuban_Royal_Palm.usd",
+  "texture_fixes": 0,
+  "trunk_r": 0.238,
+  "trunk_xy": [
+   -0.066,
+   0.0
+  ]
+ },
+ "Hurricane_Palm": {
+  "name": "Hurricane_Palm",
+  "file": "assets/lib/vegetation/Hurricane_Palm.usda",
+  "cls": "tree",
+  "phys": "wood",
+  "height": 3.74,
+  "radius": 2.612,
+  "size": [
+   4.105,
+   3.651,
+   3.745
+  ],
+  "source": "../../Assets/Vegetation/Plant_Tropical/Hurricane_Palm.usd",
+  "texture_fixes": 0,
+  "trunk_r": 0.178,
+  "trunk_xy": [
+   -0.09,
+   0.001
+  ]
+ },
+ "Golden_Malay_Palm": {
+  "name": "Golden_Malay_Palm",
+  "file": "assets/lib/vegetation/Golden_Malay_Palm.usda",
+  "cls": "tree",
+  "phys": "wood",
+  "height": 3.206,
+  "radius": 1.76,
+  "size": [
+   3.343,
+   3.329,
+   3.207
+  ],
+  "source": "../../Assets/Vegetation/Plant_Tropical/Golden_Malay_Palm.usd",
+  "texture_fixes": 0,
+  "trunk_r": 0.073,
+  "trunk_xy": [
+   -0.066,
+   -0.0
+  ]
+ },
+ "Travelers_Palm": {
+  "name": "Travelers_Palm",
+  "file": "assets/lib/vegetation/Travelers_Palm.usda",
+  "cls": "tree",
+  "phys": "wood",
+  "height": 3.898,
+  "radius": 2.874,
+  "size": [
+   5.29,
+   0.981,
+   3.929
+  ],
+  "source": "../../Assets/Vegetation/Plant_Tropical/Travelers_Palm.usd",
+  "texture_fixes": 0,
+  "trunk_r": 0.206,
+  "trunk_xy": [
+   -0.145,
+   0.007
+  ]
+ },
+ "Australian_Tree_Fern": {
+  "name": "Australian_Tree_Fern",
+  "file": "assets/lib/vegetation/Australian_Tree_Fern.usda",
+  "cls": "tree",
+  "phys": "wood",
+  "height": 2.929,
+  "radius": 1.609,
+  "size": [
+   2.879,
+   3.214,
+   2.944
+  ],
+  "source": "../../Assets/Vegetation/Plant_Tropical/Australian_Tree_Fern.usd",
+  "texture_fixes": 0,
+  "trunk_r": 0.081,
+  "trunk_xy": [
+   0.0,
+   0.0
+  ]
+ },
+ "Japanese_Fiber_Banana": {
+  "name": "Japanese_Fiber_Banana",
+  "file": "assets/lib/vegetation/Japanese_Fiber_Banana.usda",
+  "cls": "tree",
+  "phys": "wood",
+  "height": 3.092,
+  "radius": 0.991,
+  "size": [
+   1.878,
+   1.81,
+   3.093
+  ],
+  "source": "../../Assets/Vegetation/Plant_Tropical/Japanese_Fiber_Banana.usd",
+  "texture_fixes": 0,
+  "trunk_r": 0.04,
+  "trunk_xy": [
+   -0.002,
+   0.003
+  ]
+ },
+ "Douglas_Fir": {
+  "name": "Douglas_Fir",
+  "file": "assets/lib/vegetation/Douglas_Fir.usda",
+  "cls": "tree",
+  "phys": "wood",
+  "height": 6.026,
+  "radius": 1.63,
+  "size": [
+   3.023,
+   2.771,
+   6.026
+  ],
+  "source": "../../Assets/Vegetation/Trees/Douglas_Fir.usd",
+  "texture_fixes": 0,
+  "trunk_r": 0.091,
+  "trunk_xy": [
+   0.0,
+   0.0
+  ]
+ },
+ "Eastern_Hemlock": {
+  "name": "Eastern_Hemlock",
+  "file": "assets/lib/vegetation/Eastern_Hemlock.usda",
+  "cls": "tree",
+  "phys": "wood",
+  "height": 5.87,
+  "radius": 2.232,
+  "size": [
+   4.23,
+   3.996,
+   6.026
+  ],
+  "source": "../../Assets/Vegetation/Trees/Eastern_Hemlock.usd",
+  "texture_fixes": 0,
+  "trunk_r": 0.128,
+  "trunk_xy": [
+   0.006,
+   0.02
+  ]
+ },
+ "Yellow_Pine": {
+  "name": "Yellow_Pine",
+  "file": "assets/lib/vegetation/Yellow_Pine.usda",
+  "cls": "tree",
+  "phys": "wood",
+  "height": 26.994,
+  "radius": 9.274,
+  "size": [
+   17.144,
+   18.043,
+   26.994
+  ],
+  "source": "../../Assets/Vegetation/Trees/Yellow_Pine.usd",
+  "texture_fixes": 0,
+  "trunk_r": 0.529,
+  "trunk_xy": [
+   0.0,
+   0.044
+  ]
+ },
+ "White_Pine": {
+  "name": "White_Pine",
+  "file": "assets/lib/vegetation/White_Pine.usda",
+  "cls": "tree",
+  "phys": "wood",
+  "height": 1.999,
+  "radius": 1.085,
+  "size": [
+   2.0,
+   2.123,
+   2.35
+  ],
+  "source": "../../Assets/Vegetation/Trees/White_Pine.usd",
+  "texture_fixes": 0,
+  "trunk_r": 0.13,
+  "trunk_xy": [
+   0.017,
+   -0.017
+  ]
+ },
+ "Red_Cedar": {
+  "name": "Red_Cedar",
+  "file": "assets/lib/vegetation/Red_Cedar.usda",
+  "cls": "tree",
+  "phys": "wood",
+  "height": 3.032,
+  "radius": 0.519,
+  "size": [
+   1.031,
+   1.026,
+   3.074
+  ],
+  "source": "../../Assets/Vegetation/Trees/Red_Cedar.usd",
+  "texture_fixes": 0,
+  "trunk_r": 0.171,
+  "trunk_xy": [
+   -0.015,
+   -0.016
+  ]
+ },
+ "Acacia": {
+  "name": "Acacia",
+  "file": "assets/lib/vegetation/Acacia.usda",
+  "cls": "shrub_solid",
+  "phys": "wood",
+  "height": 1.115,
+  "radius": 0.84,
+  "size": [
+   1.623,
+   1.669,
+   1.19
+  ],
+  "source": "../../Assets/Vegetation/Shrub/Acacia.usd",
+  "texture_fixes": 0
+ },
+ "Barberry": {
+  "name": "Barberry",
+  "file": "assets/lib/vegetation/Barberry.usda",
+  "cls": "shrub_woody",
+  "phys": "wood",
+  "height": 1.137,
+  "radius": 0.505,
+  "size": [
+   1.007,
+   0.997,
+   1.197
+  ],
+  "source": "../../Assets/Vegetation/Shrub/Barberry.usd",
+  "texture_fixes": 0,
+  "core_r": 0.202,
+  "core_h": 0.796
+ },
+ "Juniper": {
+  "name": "Juniper",
+  "file": "assets/lib/vegetation/Juniper.usda",
+  "cls": "shrub_solid",
+  "phys": "wood",
+  "height": 0.885,
+  "radius": 0.229,
+  "size": [
+   0.455,
+   0.451,
+   0.898
+  ],
+  "source": "../../Assets/Vegetation/Shrub/Juniper.usd",
+  "texture_fixes": 0
+ },
+ "Cedar_Shrub": {
+  "name": "Cedar_Shrub",
+  "file": "assets/lib/vegetation/Cedar_Shrub.usda",
+  "cls": "shrub_solid",
+  "phys": "wood",
+  "height": 0.876,
+  "radius": 0.148,
+  "size": [
+   0.287,
+   0.288,
+   0.876
+  ],
+  "source": "../../Assets/Vegetation/Shrub/Cedar_Shrub.usd",
+  "texture_fixes": 0
+ },
+ "Yew": {
+  "name": "Yew",
+  "file": "assets/lib/vegetation/Yew.usda",
+  "cls": "shrub_solid",
+  "phys": "wood",
+  "height": 0.714,
+  "radius": 0.627,
+  "size": [
+   1.227,
+   1.235,
+   0.727
+  ],
+  "source": "../../Assets/Vegetation/Shrub/Yew.usd",
+  "texture_fixes": 0
+ },
+ "Boxwood": {
+  "name": "Boxwood",
+  "file": "assets/lib/vegetation/Boxwood.usda",
+  "cls": "shrub_solid",
+  "phys": "wood",
+  "height": 0.722,
+  "radius": 0.513,
+  "size": [
+   1.009,
+   1.012,
+   0.741
+  ],
+  "source": "../../Assets/Vegetation/Shrub/Boxwood.usd",
+  "texture_fixes": 0
+ },
+ "Privet": {
+  "name": "Privet",
+  "file": "assets/lib/vegetation/Privet.usda",
+  "cls": "shrub_woody",
+  "phys": "wood",
+  "height": 1.046,
+  "radius": 0.888,
+  "size": [
+   1.704,
+   1.638,
+   1.113
+  ],
+  "source": "../../Assets/Vegetation/Shrub/Privet.usd",
+  "texture_fixes": 0,
+  "core_r": 0.355,
+  "core_h": 0.732
+ },
+ "Burning_Bush": {
+  "name": "Burning_Bush",
+  "file": "assets/lib/vegetation/Burning_Bush.usda",
+  "cls": "shrub_woody",
+  "phys": "wood",
+  "height": 1.412,
+  "radius": 1.377,
+  "size": [
+   2.642,
+   2.601,
+   1.604
+  ],
+  "source": "../../Assets/Vegetation/Shrub/Burning_Bush.usd",
+  "texture_fixes": 0,
+  "core_r": 0.551,
+  "core_h": 0.988
+ },
+ "Hibiscus": {
+  "name": "Hibiscus",
+  "file": "assets/lib/vegetation/Hibiscus.usda",
+  "cls": "shrub_woody",
+  "phys": "wood",
+  "height": 1.324,
+  "radius": 1.194,
+  "size": [
+   2.307,
+   2.127,
+   1.635
+  ],
+  "source": "../../Assets/Vegetation/Shrub/Hibiscus.usd",
+  "texture_fixes": 0,
+  "core_r": 0.478,
+  "core_h": 0.927
+ },
+ "Forsythia": {
+  "name": "Forsythia",
+  "file": "assets/lib/vegetation/Forsythia.usda",
+  "cls": "shrub_woody",
+  "phys": "wood",
+  "height": 2.31,
+  "radius": 1.832,
+  "size": [
+   3.539,
+   3.65,
+   2.317
+  ],
+  "source": "../../Assets/Vegetation/Shrub/Forsythia.usd",
+  "texture_fixes": 0,
+  "core_r": 0.733,
+  "core_h": 1.5
+ },
+ "Vibernum": {
+  "name": "Vibernum",
+  "file": "assets/lib/vegetation/Vibernum.usda",
+  "cls": "shrub_woody",
+  "phys": "wood",
+  "height": 0.826,
+  "radius": 0.698,
+  "size": [
+   1.319,
+   1.276,
+   0.826
+  ],
+  "source": "../../Assets/Vegetation/Shrub/Vibernum.usd",
+  "texture_fixes": 0,
+  "core_r": 0.279,
+  "core_h": 0.578
+ },
+ "Oleander": {
+  "name": "Oleander",
+  "file": "assets/lib/vegetation/Oleander.usda",
+  "cls": "shrub_woody",
+  "phys": "wood",
+  "height": 1.642,
+  "radius": 0.804,
+  "size": [
+   1.524,
+   1.597,
+   1.664
+  ],
+  "source": "../../Assets/Vegetation/Shrub/Oleander.usd",
+  "texture_fixes": 0,
+  "core_r": 0.321,
+  "core_h": 1.15
+ },
+ "Honey_Myrtle": {
+  "name": "Honey_Myrtle",
+  "file": "assets/lib/vegetation/Honey_Myrtle.usda",
+  "cls": "shrub_solid",
+  "phys": "wood",
+  "height": 1.34,
+  "radius": 0.604,
+  "size": [
+   1.047,
+   1.185,
+   1.341
+  ],
+  "source": "../../Assets/Vegetation/Plant_Tropical/Honey_Myrtle.usd",
+  "texture_fixes": 0
+ },
+ "Buddha_Belly_Bamboo": {
+  "name": "Buddha_Belly_Bamboo",
+  "file": "assets/lib/vegetation/Buddha_Belly_Bamboo.usda",
+  "cls": "shrub_woody",
+  "phys": "wood",
+  "height": 1.592,
+  "radius": 0.632,
+  "size": [
+   1.252,
+   0.988,
+   1.593
+  ],
+  "source": "../../Assets/Vegetation/Plant_Tropical/Buddha_Belly_Bamboo.usd",
+  "texture_fixes": 0,
+  "core_r": 0.253,
+  "core_h": 1.115
+ },
+ "Crane_Lily": {
+  "name": "Crane_Lily",
+  "file": "assets/lib/vegetation/Crane_Lily.usda",
+  "cls": "shrub_soft",
+  "phys": "wood",
+  "height": 1.091,
+  "radius": 0.576,
+  "size": [
+   0.866,
+   0.855,
+   1.091
+  ],
+  "source": "../../Assets/Vegetation/Plant_Tropical/Crane_Lily.usd",
+  "texture_fixes": 0
+ },
+ "Agave": {
+  "name": "Agave",
+  "file": "assets/lib/vegetation/Agave.usda",
+  "cls": "shrub_woody",
+  "phys": "wood",
+  "height": 0.488,
+  "radius": 0.482,
+  "size": [
+   0.959,
+   0.962,
+   0.524
+  ],
+  "source": "../../Assets/Vegetation/Plant_Tropical/Agave.usd",
+  "texture_fixes": 0,
+  "core_r": 0.193,
+  "core_h": 0.35
+ },
+ "Dagger": {
+  "name": "Dagger",
+  "file": "assets/lib/vegetation/Dagger.usda",
+  "cls": "shrub_woody",
+  "phys": "wood",
+  "height": 0.603,
+  "radius": 0.733,
+  "size": [
+   1.465,
+   1.466,
+   0.842
+  ],
+  "source": "../../Assets/Vegetation/Plant_Tropical/Dagger.usd",
+  "texture_fixes": 0,
+  "core_r": 0.293,
+  "core_h": 0.422
+ },
+ "Pampas_Grass": {
+  "name": "Pampas_Grass",
+  "file": "assets/lib/vegetation/Pampas_Grass.usda",
+  "cls": "shrub_soft",
+  "phys": "grass",
+  "height": 2.321,
+  "radius": 0.855,
+  "size": [
+   1.649,
+   1.617,
+   2.512
+  ],
+  "source": "../../Assets/Vegetation/Shrub/Pampas_Grass.usd",
+  "texture_fixes": 0
+ },
+ "Fountain_Grass_Short": {
+  "name": "Fountain_Grass_Short",
+  "file": "assets/lib/vegetation/Fountain_Grass_Short.usda",
+  "cls": "shrub_soft",
+  "phys": "grass",
+  "height": 1.257,
+  "radius": 1.03,
+  "size": [
+   2.019,
+   2.05,
+   1.467
+  ],
+  "source": "../../Assets/Vegetation/Shrub/Fountain_Grass_Short.usd",
+  "texture_fixes": 0
+ },
+ "Prairie_Dropseed": {
+  "name": "Prairie_Dropseed",
+  "file": "assets/lib/vegetation/Prairie_Dropseed.usda",
+  "cls": "shrub_soft",
+  "phys": "grass",
+  "height": 1.499,
+  "radius": 1.049,
+  "size": [
+   2.048,
+   2.015,
+   1.789
+  ],
+  "source": "../../Assets/Vegetation/Shrub/Prairie_Dropseed.usd",
+  "texture_fixes": 0
+ },
+ "Windmill_Palm": {
+  "name": "Windmill_Palm",
+  "file": "assets/lib/vegetation/Windmill_Palm.usda",
+  "cls": "tree",
+  "phys": "wood",
+  "height": 2.422,
+  "radius": 1.089,
+  "size": [
+   2.139,
+   2.098,
+   2.422
+  ],
+  "source": "../../Assets/Vegetation/Plant_Tropical/Windmill_Palm.usd",
+  "texture_fixes": 0,
+  "trunk_r": 0.098,
+  "trunk_xy": [
+   0.0,
+   0.005
+  ]
+ },
+ "Kousa_Dogwood": {
+  "name": "Kousa_Dogwood",
+  "file": "assets/lib/vegetation/Kousa_Dogwood.usda",
+  "cls": "tree",
+  "phys": "wood",
+  "height": 2.857,
+  "radius": 1.836,
+  "size": [
+   3.465,
+   3.255,
+   2.857
+  ],
+  "source": "../../Assets/Vegetation/Trees/Kousa_Dogwood.usd",
+  "texture_fixes": 0,
+  "trunk_r": 0.053,
+  "trunk_xy": [
+   -0.006,
+   -0.0
+  ]
+ },
+ "Japanese_Maple": {
+  "name": "Japanese_Maple",
+  "file": "assets/lib/vegetation/Japanese_Maple.usda",
+  "cls": "tree",
+  "phys": "wood",
+  "height": 3.477,
+  "radius": 2.384,
+  "size": [
+   3.794,
+   4.762,
+   3.477
+  ],
+  "source": "../../Assets/Vegetation/Trees/Japanese_Maple.usd",
+  "texture_fixes": 0,
+  "trunk_r": 0.117,
+  "trunk_xy": [
+   -0.004,
+   0.014
+  ]
+ },
+ "Magnolia": {
+  "name": "Magnolia",
+  "file": "assets/lib/vegetation/Magnolia.usda",
+  "cls": "shrub_woody",
+  "phys": "wood",
+  "height": 1.014,
+  "radius": 0.366,
+  "size": [
+   0.614,
+   0.65,
+   1.014
+  ],
+  "source": "../../Assets/Vegetation/Shrub/Magnolia.usd",
+  "texture_fixes": 0,
+  "core_r": 0.146,
+  "core_h": 0.71
+ },
+ "Hydrangea": {
+  "name": "Hydrangea",
+  "file": "assets/lib/vegetation/Hydrangea.usda",
+  "cls": "shrub_woody",
+  "phys": "wood",
+  "height": 1.241,
+  "radius": 0.852,
+  "size": [
+   1.567,
+   1.612,
+   1.39
+  ],
+  "source": "../../Assets/Vegetation/Shrub/Hydrangea.usd",
+  "texture_fixes": 0,
+  "core_r": 0.341,
+  "core_h": 0.869
+ },
+ "Daphne": {
+  "name": "Daphne",
+  "file": "assets/lib/vegetation/Daphne.usda",
+  "cls": "shrub_woody",
+  "phys": "wood",
+  "height": 0.758,
+  "radius": 0.54,
+  "size": [
+   1.05,
+   1.07,
+   0.815
+  ],
+  "source": "../../Assets/Vegetation/Shrub/Daphne.usd",
+  "texture_fixes": 0,
+  "core_r": 0.216,
+  "core_h": 0.531
+ },
+ "Holly": {
+  "name": "Holly",
+  "file": "assets/lib/vegetation/Holly.usda",
+  "cls": "shrub_solid",
+  "phys": "wood",
+  "height": 1.442,
+  "radius": 1.201,
+  "size": [
+   2.316,
+   2.378,
+   1.526
+  ],
+  "source": "../../Assets/Vegetation/Shrub/Holly.usd",
+  "texture_fixes": 0
+ },
+ "Japanese_Painted_Fern": {
+  "name": "Japanese_Painted_Fern",
+  "file": "assets/lib/vegetation/Japanese_Painted_Fern.usda",
+  "cls": "groundcover",
+  "phys": "grass",
+  "height": 0.246,
+  "radius": 0.33,
+  "size": [
+   0.608,
+   0.611,
+   0.272
+  ],
+  "source": "../../Assets/Vegetation/Plant_Tropical/Japanese_Painted_Fern.usd",
+  "texture_fixes": 0
+ },
+ "Service_Berry": {
+  "name": "Service_Berry",
+  "file": "assets/lib/vegetation/Service_Berry.usda",
+  "cls": "tree",
+  "phys": "wood",
+  "height": 8.905,
+  "radius": 5.642,
+  "size": [
+   8.133,
+   8.498,
+   9.154
+  ],
+  "source": "../../Assets/Vegetation/Trees/Service_Berry.usd",
+  "texture_fixes": 0,
+  "trunk_r": 0.04,
+  "trunk_xy": [
+   -5.032,
+   -2.856
+  ]
+ },
+ "Blue_Berry_Elder": {
+  "name": "Blue_Berry_Elder",
+  "file": "assets/lib/vegetation/Blue_Berry_Elder.usda",
+  "cls": "shrub_woody",
+  "phys": "wood",
+  "height": 4.518,
+  "radius": 2.263,
+  "size": [
+   4.086,
+   3.8,
+   4.627
+  ],
+  "source": "../../Assets/Vegetation/Trees/Blue_Berry_Elder.usd",
+  "texture_fixes": 0,
+  "core_r": 0.9,
+  "core_h": 1.5
+ },
+ "Lupin": {
+  "name": "Lupin",
+  "file": "assets/lib/vegetation/Lupin.usda",
+  "cls": "groundcover",
+  "phys": "grass",
+  "height": 1.141,
+  "radius": 0.861,
+  "size": [
+   1.65,
+   1.377,
+   1.371
+  ],
+  "source": "../../Assets/Vegetation/Shrub/Lupin.usd",
+  "texture_fixes": 0
+ },
+ "Century": {
+  "name": "Century",
+  "file": "assets/lib/vegetation/Century.usda",
+  "cls": "shrub_woody",
+  "phys": "wood",
+  "height": 0.548,
+  "radius": 0.337,
+  "size": [
+   0.648,
+   0.627,
+   0.607
+  ],
+  "source": "../../Assets/Vegetation/Shrub/Century.usd",
+  "texture_fixes": 0,
+  "core_r": 0.135,
+  "core_h": 0.384
+ },
+ "Switchgrass": {
+  "name": "Switchgrass",
+  "file": "assets/lib/vegetation/Switchgrass.usda",
+  "cls": "groundcover",
+  "phys": "grass",
+  "height": 1.371,
+  "radius": 1.022,
+  "size": [
+   2.009,
+   2.027,
+   1.372
+  ],
+  "source": "../../Assets/Vegetation/Shrub/Switchgrass.usd",
+  "texture_fixes": 0
+ },
+ "Grass_Short_A": {
+  "name": "Grass_Short_A",
+  "file": "assets/lib/vegetation/Grass_Short_A.usda",
+  "cls": "groundcover",
+  "phys": "grass",
+  "height": 0.139,
+  "radius": 0.65,
+  "size": [
+   1.289,
+   1.294,
+   0.162
+  ],
+  "source": "../../Assets/Vegetation/Shrub/Grass_Short_A.usd",
+  "texture_fixes": 0
+ },
+ "Grass_Short_B": {
+  "name": "Grass_Short_B",
+  "file": "assets/lib/vegetation/Grass_Short_B.usda",
+  "cls": "groundcover",
+  "phys": "grass",
+  "height": 0.146,
+  "radius": 0.342,
+  "size": [
+   0.662,
+   0.675,
+   0.164
+  ],
+  "source": "../../Assets/Vegetation/Shrub/Grass_Short_B.usd",
+  "texture_fixes": 0
+ },
+ "Grass_Short_C": {
+  "name": "Grass_Short_C",
+  "file": "assets/lib/vegetation/Grass_Short_C.usda",
+  "cls": "groundcover",
+  "phys": "grass",
+  "height": 0.123,
+  "radius": 0.152,
+  "size": [
+   0.279,
+   0.304,
+   0.125
+  ],
+  "source": "../../Assets/Vegetation/Shrub/Grass_Short_C.usd",
+  "texture_fixes": 0
+ },
+ "fallcluster1": {
+  "name": "fallcluster1",
+  "file": "assets/lib/vegetation/fallcluster1.usda",
+  "cls": "groundcover",
+  "phys": "soil",
+  "height": 0.039,
+  "radius": 0.225,
+  "size": [
+   0.419,
+   0.395,
+   0.042
+  ],
+  "source": "../../Assets/Vegetation/Debris/fallcluster1.usd",
+  "texture_fixes": 0
+ },
+ "fallcluster2": {
+  "name": "fallcluster2",
+  "file": "assets/lib/vegetation/fallcluster2.usda",
+  "cls": "groundcover",
+  "phys": "soil",
+  "height": 0.039,
+  "radius": 0.138,
+  "size": [
+   0.241,
+   0.266,
+   0.042
+  ],
+  "source": "../../Assets/Vegetation/Debris/fallcluster2.usd",
+  "texture_fixes": 0
+ },
+ "oakfall1": {
+  "name": "oakfall1",
+  "file": "assets/lib/vegetation/oakfall1.usda",
+  "cls": "groundcover",
+  "phys": "soil",
+  "height": 0.023,
+  "radius": 0.089,
+  "size": [
+   0.08,
+   0.175,
+   0.023
+  ],
+  "source": "../../Assets/Vegetation/Debris/oakfall1.usd",
+  "texture_fixes": 0
+ },
+ "rock_small_01": {
+  "name": "rock_small_01",
+  "file": "assets/lib/vegetation/rock_small_01.usda",
+  "cls": "groundcover",
+  "phys": "rock",
+  "height": 0.125,
+  "radius": 0.16,
+  "size": [
+   0.314,
+   0.302,
+   0.253
+  ],
+  "source": "../../Assets/Vegetation/Rocks/rock_small_01.usda",
+  "texture_fixes": 0
+ },
+ "rock_small_04": {
+  "name": "rock_small_04",
+  "file": "assets/lib/vegetation/rock_small_04.usda",
+  "cls": "groundcover",
+  "phys": "rock",
+  "height": 0.085,
+  "radius": 0.109,
+  "size": [
+   0.212,
+   0.193,
+   0.169
+  ],
+  "source": "../../Assets/Vegetation/Rocks/rock_small_04.usda",
+  "texture_fixes": 0
+ },
+ "rock_small_08": {
+  "name": "rock_small_08",
+  "file": "assets/lib/vegetation/rock_small_08.usda",
+  "cls": "groundcover",
+  "phys": "rock",
+  "height": 0.076,
+  "radius": 0.112,
+  "size": [
+   0.223,
+   0.197,
+   0.162
+  ],
+  "source": "../../Assets/Vegetation/Rocks/rock_small_08.usda",
+  "texture_fixes": 0
+ },
+ "rock_small_12": {
+  "name": "rock_small_12",
+  "file": "assets/lib/vegetation/rock_small_12.usda",
+  "cls": "groundcover",
+  "phys": "rock",
+  "height": 0.073,
+  "radius": 0.123,
+  "size": [
+   0.228,
+   0.193,
+   0.142
+  ],
+  "source": "../../Assets/Vegetation/Rocks/rock_small_12.usda",
+  "texture_fixes": 0
+ },
+ "ms_xbkgcc1": {
+  "name": "ms_xbkgcc1",
+  "file": "assets/lib/rocks_ms/ms_xbkgcc1.usda",
+  "cls": "rock",
+  "phys": "rock",
+  "height": 0.798,
+  "radius": 0.557,
+  "size": [
+   1.112,
+   0.649,
+   0.798
+  ],
+  "source": "assets/lib/rocks_ms/geo/ms_xbkgcc1.usdc",
+  "texture_fixes": 0
+ },
+ "ms_xbkgcfh": {
+  "name": "ms_xbkgcfh",
+  "file": "assets/lib/rocks_ms/ms_xbkgcfh.usda",
+  "cls": "rock",
+  "phys": "rock",
+  "height": 0.722,
+  "radius": 0.487,
+  "size": [
+   0.973,
+   0.895,
+   0.722
+  ],
+  "source": "assets/lib/rocks_ms/geo/ms_xbkgcfh.usdc",
+  "texture_fixes": 0
+ },
+ "ms_xbkgdbu": {
+  "name": "ms_xbkgdbu",
+  "file": "assets/lib/rocks_ms/ms_xbkgdbu.usda",
+  "cls": "rock",
+  "phys": "rock",
+  "height": 0.96,
+  "radius": 0.653,
+  "size": [
+   1.306,
+   1.192,
+   0.96
+  ],
+  "source": "assets/lib/rocks_ms/geo/ms_xbkgdbu.usdc",
+  "texture_fixes": 0
+ },
+ "ms_xb5gbjo": {
+  "name": "ms_xb5gbjo",
+  "file": "assets/lib/rocks_ms/ms_xb5gbjo.usda",
+  "cls": "rock",
+  "phys": "rock",
+  "height": 0.73,
+  "radius": 0.507,
+  "size": [
+   1.014,
+   1.012,
+   0.73
+  ],
+  "source": "assets/lib/rocks_ms/geo/ms_xb5gbjo.usdc",
+  "texture_fixes": 0
+ },
+ "ms_xb5sabi": {
+  "name": "ms_xb5sabi",
+  "file": "assets/lib/rocks_ms/ms_xb5sabi.usda",
+  "cls": "rock",
+  "phys": "rock",
+  "height": 0.566,
+  "radius": 0.6,
+  "size": [
+   1.198,
+   0.773,
+   0.567
+  ],
+  "source": "assets/lib/rocks_ms/geo/ms_xb5sabi.usdc",
+  "texture_fixes": 0
+ },
+ "ms_xbkndde": {
+  "name": "ms_xbkndde",
+  "file": "assets/lib/rocks_ms/ms_xbkndde.usda",
+  "cls": "rock",
+  "phys": "rock",
+  "height": 0.465,
+  "radius": 0.706,
+  "size": [
+   1.412,
+   0.822,
+   0.465
+  ],
+  "source": "assets/lib/rocks_ms/geo/ms_xbkndde.usdc",
+  "texture_fixes": 0
+ },
+ "ms_xbkndhe": {
+  "name": "ms_xbkndhe",
+  "file": "assets/lib/rocks_ms/ms_xbkndhe.usda",
+  "cls": "rock",
+  "phys": "rock",
+  "height": 0.639,
+  "radius": 1.182,
+  "size": [
+   2.364,
+   1.393,
+   0.639
+  ],
+  "source": "assets/lib/rocks_ms/geo/ms_xbkndhe.usdc",
+  "texture_fixes": 0
+ },
+ "ms_xblhegj": {
+  "name": "ms_xblhegj",
+  "file": "assets/lib/rocks_ms/ms_xblhegj.usda",
+  "cls": "rock",
+  "phys": "rock",
+  "height": 0.589,
+  "radius": 0.799,
+  "size": [
+   1.597,
+   0.691,
+   0.589
+  ],
+  "source": "assets/lib/rocks_ms/geo/ms_xblhegj.usdc",
+  "texture_fixes": 0
+ },
+ "ms_xbmgcgy": {
+  "name": "ms_xbmgcgy",
+  "file": "assets/lib/rocks_ms/ms_xbmgcgy.usda",
+  "cls": "rock",
+  "phys": "rock",
+  "height": 0.766,
+  "radius": 1.389,
+  "size": [
+   2.778,
+   0.623,
+   0.766
+  ],
+  "source": "assets/lib/rocks_ms/geo/ms_xbmgcgy.usdc",
+  "texture_fixes": 0
+ },
+ "ms_xbrgfar": {
+  "name": "ms_xbrgfar",
+  "file": "assets/lib/rocks_ms/ms_xbrgfar.usda",
+  "cls": "rock",
+  "phys": "rock",
+  "height": 0.443,
+  "radius": 0.821,
+  "size": [
+   1.642,
+   1.222,
+   0.443
+  ],
+  "source": "assets/lib/rocks_ms/geo/ms_xbrgfar.usdc",
+  "texture_fixes": 0
+ },
+ "ms_xbrgfep": {
+  "name": "ms_xbrgfep",
+  "file": "assets/lib/rocks_ms/ms_xbrgfep.usda",
+  "cls": "rock",
+  "phys": "rock",
+  "height": 0.464,
+  "radius": 0.577,
+  "size": [
+   1.153,
+   0.751,
+   0.464
+  ],
+  "source": "assets/lib/rocks_ms/geo/ms_xbrgfep.usdc",
+  "texture_fixes": 0
+ },
+ "ms_xbrgfjp": {
+  "name": "ms_xbrgfjp",
+  "file": "assets/lib/rocks_ms/ms_xbrgfjp.usda",
+  "cls": "rock",
+  "phys": "rock",
+  "height": 0.512,
+  "radius": 0.93,
+  "size": [
+   1.857,
+   1.19,
+   0.512
+  ],
+  "source": "assets/lib/rocks_ms/geo/ms_xbrgfjp.usdc",
+  "texture_fixes": 0
+ },
+ "ms_xbsleem": {
+  "name": "ms_xbsleem",
+  "file": "assets/lib/rocks_ms/ms_xbsleem.usda",
+  "cls": "rock",
+  "phys": "rock",
+  "height": 0.417,
+  "radius": 0.511,
+  "size": [
+   1.022,
+   0.91,
+   0.417
+  ],
+  "source": "assets/lib/rocks_ms/geo/ms_xbsleem.usdc",
+  "texture_fixes": 0
+ },
+ "ms_xbteejw": {
+  "name": "ms_xbteejw",
+  "file": "assets/lib/rocks_ms/ms_xbteejw.usda",
+  "cls": "rock",
+  "phys": "rock",
+  "height": 0.457,
+  "radius": 1.869,
+  "size": [
+   3.739,
+   2.266,
+   0.457
+  ],
+  "source": "assets/lib/rocks_ms/geo/ms_xbteejw.usdc",
+  "texture_fixes": 0
+ },
+ "ms_xckjajs": {
+  "name": "ms_xckjajs",
+  "file": "assets/lib/rocks_ms/ms_xckjajs.usda",
+  "cls": "rock",
+  "phys": "rock",
+  "height": 0.517,
+  "radius": 1.502,
+  "size": [
+   3.005,
+   1.643,
+   0.517
+  ],
+  "source": "assets/lib/rocks_ms/geo/ms_xckjajs.usdc",
+  "texture_fixes": 0
+ },
+ "ms_xbnjbc3": {
+  "name": "ms_xbnjbc3",
+  "file": "assets/lib/rocks_ms/ms_xbnjbc3.usda",
+  "cls": "rock",
+  "phys": "rock",
+  "height": 0.927,
+  "radius": 1.84,
+  "size": [
+   3.681,
+   1.626,
+   0.927
+  ],
+  "source": "assets/lib/rocks_ms/geo/ms_xbnjbc3.usdc",
+  "texture_fixes": 0
+ },
+ "ms_xbrdfck": {
+  "name": "ms_xbrdfck",
+  "file": "assets/lib/rocks_ms/ms_xbrdfck.usda",
+  "cls": "rock",
+  "phys": "rock",
+  "height": 0.924,
+  "radius": 3.041,
+  "size": [
+   6.082,
+   2.452,
+   0.924
+  ],
+  "source": "assets/lib/rocks_ms/geo/ms_xbrdfck.usdc",
+  "texture_fixes": 0
+ },
+ "ms_xcdeajb": {
+  "name": "ms_xcdeajb",
+  "file": "assets/lib/rocks_ms/ms_xcdeajb.usda",
+  "cls": "rock",
+  "phys": "rock",
+  "height": 2.754,
+  "radius": 1.199,
+  "size": [
+   2.398,
+   0.644,
+   2.754
+  ],
+  "source": "assets/lib/rocks_ms/geo/ms_xcdeajb.usdc",
+  "texture_fixes": 0
+ },
+ "ms_xcghcfe": {
+  "name": "ms_xcghcfe",
+  "file": "assets/lib/rocks_ms/ms_xcghcfe.usda",
+  "cls": "rock",
+  "phys": "rock",
+  "height": 2.131,
+  "radius": 2.523,
+  "size": [
+   5.042,
+   2.25,
+   2.131
+  ],
+  "source": "assets/lib/rocks_ms/geo/ms_xcghcfe.usdc",
+  "texture_fixes": 0
+ },
+ "ms_xckifaf": {
+  "name": "ms_xckifaf",
+  "file": "assets/lib/rocks_ms/ms_xckifaf.usda",
+  "cls": "rock",
+  "phys": "rock",
+  "height": 1.149,
+  "radius": 1.992,
+  "size": [
+   3.985,
+   1.806,
+   1.149
+  ],
+  "source": "assets/lib/rocks_ms/geo/ms_xckifaf.usdc",
+  "texture_fixes": 0
+ },
+ "ms_xckjagi": {
+  "name": "ms_xckjagi",
+  "file": "assets/lib/rocks_ms/ms_xckjagi.usda",
+  "cls": "rock",
+  "phys": "rock",
+  "height": 1.507,
+  "radius": 2.105,
+  "size": [
+   4.209,
+   2.742,
+   1.507
+  ],
+  "source": "assets/lib/rocks_ms/geo/ms_xckjagi.usdc",
+  "texture_fixes": 0
+ },
+ "ms_xbnhajp": {
+  "name": "ms_xbnhajp",
+  "file": "assets/lib/rocks_ms/ms_xbnhajp.usda",
+  "cls": "rock",
+  "phys": "rock",
+  "height": 0.135,
+  "radius": 1.822,
+  "size": [
+   3.644,
+   2.307,
+   0.135
+  ],
+  "source": "assets/lib/rocks_ms/geo/ms_xbnhajp.usdc",
+  "texture_fixes": 0
+ },
+ "ms_xbtefbk": {
+  "name": "ms_xbtefbk",
+  "file": "assets/lib/rocks_ms/ms_xbtefbk.usda",
+  "cls": "rock",
+  "phys": "rock",
+  "height": 0.157,
+  "radius": 1.361,
+  "size": [
+   2.722,
+   2.034,
+   0.157
+  ],
+  "source": "assets/lib/rocks_ms/geo/ms_xbtefbk.usdc",
+  "texture_fixes": 0
+ },
+ "ms_xcbfbjy": {
+  "name": "ms_xcbfbjy",
+  "file": "assets/lib/rocks_ms/ms_xcbfbjy.usda",
+  "cls": "rock",
+  "phys": "rock",
+  "height": 0.214,
+  "radius": 1.036,
+  "size": [
+   2.072,
+   1.169,
+   0.214
+  ],
+  "source": "assets/lib/rocks_ms/geo/ms_xcbfbjy.usdc",
+  "texture_fixes": 0
+ },
+ "ms_xcbefda": {
+  "name": "ms_xcbefda",
+  "file": "assets/lib/rocks_ms/ms_xcbefda.usda",
+  "cls": "rock",
+  "phys": "rock",
+  "height": 0.151,
+  "radius": 1.068,
+  "size": [
+   2.136,
+   1.263,
+   0.151
+  ],
+  "source": "assets/lib/rocks_ms/geo/ms_xcbefda.usdc",
+  "texture_fixes": 0
+ },
+ "ms_xbslbci": {
+  "name": "ms_xbslbci",
+  "file": "assets/lib/rocks_ms/ms_xbslbci.usda",
+  "cls": "rock",
+  "phys": "rock",
+  "height": 0.114,
+  "radius": 1.147,
+  "size": [
+   2.293,
+   1.236,
+   0.114
+  ],
+  "source": "assets/lib/rocks_ms/geo/ms_xbslbci.usdc",
+  "texture_fixes": 0
+ },
+ "ms_xbtgah3": {
+  "name": "ms_xbtgah3",
+  "file": "assets/lib/rocks_ms/ms_xbtgah3.usda",
+  "cls": "rock",
+  "phys": "rock",
+  "height": 0.242,
+  "radius": 1.177,
+  "size": [
+   2.354,
+   1.527,
+   0.242
+  ],
+  "source": "assets/lib/rocks_ms/geo/ms_xbtgah3.usdc",
+  "texture_fixes": 0
+ },
+ "ms_xccibem": {
+  "name": "ms_xccibem",
+  "file": "assets/lib/rocks_ms/ms_xccibem.usda",
+  "cls": "rock",
+  "phys": "rock",
+  "height": 0.16,
+  "radius": 0.821,
+  "size": [
+   1.641,
+   1.478,
+   0.16
+  ],
+  "source": "assets/lib/rocks_ms/geo/ms_xccibem.usdc",
+  "texture_fixes": 0
+ },
+ "ms_xcbfdim": {
+  "name": "ms_xcbfdim",
+  "file": "assets/lib/rocks_ms/ms_xcbfdim.usda",
+  "cls": "rock",
+  "phys": "rock",
+  "height": 0.227,
+  "radius": 0.665,
+  "size": [
+   1.263,
+   1.329,
+   0.227
+  ],
+  "source": "assets/lib/rocks_ms/geo/ms_xcbfdim.usdc",
+  "texture_fixes": 0
+ },
+ "ms_xb5ebhf": {
+  "name": "ms_xb5ebhf",
+  "file": "assets/lib/rocks_ms/ms_xb5ebhf.usda",
+  "cls": "groundcover",
+  "phys": "gravel",
+  "height": 0.275,
+  "radius": 1.209,
+  "size": [
+   2.347,
+   2.418,
+   0.275
+  ],
+  "source": "assets/lib/rocks_ms/geo/ms_xb5ebhf.usdc",
+  "texture_fixes": 0
+ },
+ "ms_xb5lch2": {
+  "name": "ms_xb5lch2",
+  "file": "assets/lib/rocks_ms/ms_xb5lch2.usda",
+  "cls": "groundcover",
+  "phys": "gravel",
+  "height": 0.101,
+  "radius": 0.869,
+  "size": [
+   1.738,
+   1.541,
+   0.101
+  ],
+  "source": "assets/lib/rocks_ms/geo/ms_xb5lch2.usdc",
+  "texture_fixes": 0
+ },
+ "ms_xb5hdjg": {
+  "name": "ms_xb5hdjg",
+  "file": "assets/lib/rocks_ms/ms_xb5hdjg.usda",
+  "cls": "groundcover",
+  "phys": "gravel",
+  "height": 0.09,
+  "radius": 0.65,
+  "size": [
+   1.097,
+   1.299,
+   0.09
+  ],
+  "source": "assets/lib/rocks_ms/geo/ms_xb5hdjg.usdc",
+  "texture_fixes": 0
+ },
+ "ms_xb5ecaf": {
+  "name": "ms_xb5ecaf",
+  "file": "assets/lib/rocks_ms/ms_xb5ecaf.usda",
+  "cls": "groundcover",
+  "phys": "gravel",
+  "height": 0.087,
+  "radius": 0.506,
+  "size": [
+   1.012,
+   0.975,
+   0.088
+  ],
+  "source": "assets/lib/rocks_ms/geo/ms_xb5ecaf.usdc",
+  "texture_fixes": 0
+ },
+ "ms_xb5gfgm": {
+  "name": "ms_xb5gfgm",
+  "file": "assets/lib/rocks_ms/ms_xb5gfgm.usda",
+  "cls": "groundcover",
+  "phys": "gravel",
+  "height": 0.064,
+  "radius": 1.51,
+  "size": [
+   3.021,
+   1.2,
+   0.064
+  ],
+  "source": "assets/lib/rocks_ms/geo/ms_xb5gfgm.usdc",
+  "texture_fixes": 0
+ },
+ "ms_xbsfcgu": {
+  "name": "ms_xbsfcgu",
+  "file": "assets/lib/rocks_ms/ms_xbsfcgu.usda",
+  "cls": "debris",
+  "phys": "rock",
+  "height": 0.135,
+  "radius": 0.282,
+  "size": [
+   0.563,
+   0.242,
+   0.135
+  ],
+  "source": "assets/lib/rocks_ms/geo/ms_xbsfcgu.usdc",
+  "texture_fixes": 0,
+  "volume": 0.010205
+ },
+ "ms_xbsfdip": {
+  "name": "ms_xbsfdip",
+  "file": "assets/lib/rocks_ms/ms_xbsfdip.usda",
+  "cls": "debris",
+  "phys": "rock",
+  "height": 0.251,
+  "radius": 0.166,
+  "size": [
+   0.245,
+   0.332,
+   0.251
+  ],
+  "source": "assets/lib/rocks_ms/geo/ms_xbsfdip.usdc",
+  "texture_fixes": 0,
+  "volume": 0.013203
+ },
+ "ms_xbsfefc": {
+  "name": "ms_xbsfefc",
+  "file": "assets/lib/rocks_ms/ms_xbsfefc.usda",
+  "cls": "debris",
+  "phys": "rock",
+  "height": 0.254,
+  "radius": 0.156,
+  "size": [
+   0.31,
+   0.235,
+   0.254
+  ],
+  "source": "assets/lib/rocks_ms/geo/ms_xbsfefc.usdc",
+  "texture_fixes": 0,
+  "volume": 0.0096
+ },
+ "ms_xbsgdeh": {
+  "name": "ms_xbsgdeh",
+  "file": "assets/lib/rocks_ms/ms_xbsgdeh.usda",
+  "cls": "debris",
+  "phys": "rock",
+  "height": 0.135,
+  "radius": 0.157,
+  "size": [
+   0.314,
+   0.211,
+   0.135
+  ],
+  "source": "assets/lib/rocks_ms/geo/ms_xbsgdeh.usdc",
+  "texture_fixes": 0,
+  "volume": 0.006195
+ },
+ "ms_xbsgdgh": {
+  "name": "ms_xbsgdgh",
+  "file": "assets/lib/rocks_ms/ms_xbsgdgh.usda",
+  "cls": "debris",
+  "phys": "rock",
+  "height": 0.198,
+  "radius": 0.15,
+  "size": [
+   0.3,
+   0.217,
+   0.198
+  ],
+  "source": "assets/lib/rocks_ms/geo/ms_xbsgdgh.usdc",
+  "texture_fixes": 0,
+  "volume": 0.0053
+ },
+ "ms_xbsgfgp": {
+  "name": "ms_xbsgfgp",
+  "file": "assets/lib/rocks_ms/ms_xbsgfgp.usda",
+  "cls": "debris",
+  "phys": "rock",
+  "height": 0.209,
+  "radius": 0.15,
+  "size": [
+   0.299,
+   0.2,
+   0.209
+  ],
+  "source": "assets/lib/rocks_ms/geo/ms_xbsgfgp.usdc",
+  "texture_fixes": 0,
+  "volume": 0.00545
+ },
+ "ms_xbshfee": {
+  "name": "ms_xbshfee",
+  "file": "assets/lib/rocks_ms/ms_xbshfee.usda",
+  "cls": "debris",
+  "phys": "rock",
+  "height": 0.161,
+  "radius": 0.176,
+  "size": [
+   0.351,
+   0.208,
+   0.161
+  ],
+  "source": "assets/lib/rocks_ms/geo/ms_xbshfee.usdc",
+  "texture_fixes": 0,
+  "volume": 0.00535
+ },
+ "ms_xbsiceg": {
+  "name": "ms_xbsiceg",
+  "file": "assets/lib/rocks_ms/ms_xbsiceg.usda",
+  "cls": "debris",
+  "phys": "rock",
+  "height": 0.126,
+  "radius": 0.127,
+  "size": [
+   0.254,
+   0.13,
+   0.126
+  ],
+  "source": "assets/lib/rocks_ms/geo/ms_xbsiceg.usdc",
+  "texture_fixes": 0,
+  "volume": 0.001814
+ },
+ "ms_xbshdih": {
+  "name": "ms_xbshdih",
+  "file": "assets/lib/rocks_ms/ms_xbshdih.usda",
+  "cls": "debris",
+  "phys": "rock",
+  "height": 0.198,
+  "radius": 0.09,
+  "size": [
+   0.158,
+   0.18,
+   0.198
+  ],
+  "source": "assets/lib/rocks_ms/geo/ms_xbshdih.usdc",
+  "texture_fixes": 0,
+  "volume": 0.002077
+ },
+ "boulder_01": {
+  "name": "boulder_01",
+  "file": "assets/lib/rocks_ph/boulder_01.usda",
+  "cls": "rock",
+  "phys": "rock",
+  "height": 0.999,
+  "radius": 0.914,
+  "size": [
+   1.273,
+   1.827,
+   0.999
+  ],
+  "source": "assets/lib/rocks_ph/geo/boulder_01.usdc",
+  "texture_fixes": 0
+ },
+ "namaqualand_boulder_02": {
+  "name": "namaqualand_boulder_02",
+  "file": "assets/lib/rocks_ph/namaqualand_boulder_02.usda",
+  "cls": "rock",
+  "phys": "rock",
+  "height": 0.881,
+  "radius": 1.266,
+  "size": [
+   2.529,
+   1.232,
+   0.881
+  ],
+  "source": "assets/lib/rocks_ph/geo/namaqualand_boulder_02.usdc",
+  "texture_fixes": 0
+ },
+ "namaqualand_boulder_03": {
+  "name": "namaqualand_boulder_03",
+  "file": "assets/lib/rocks_ph/namaqualand_boulder_03.usda",
+  "cls": "rock",
+  "phys": "rock",
+  "height": 1.473,
+  "radius": 1.533,
+  "size": [
+   2.403,
+   3.064,
+   1.473
+  ],
+  "source": "assets/lib/rocks_ph/geo/namaqualand_boulder_03.usdc",
+  "texture_fixes": 0
+ },
+ "namaqualand_boulder_04": {
+  "name": "namaqualand_boulder_04",
+  "file": "assets/lib/rocks_ph/namaqualand_boulder_04.usda",
+  "cls": "rock",
+  "phys": "rock",
+  "height": 1.9,
+  "radius": 1.261,
+  "size": [
+   2.517,
+   2.498,
+   1.903
+  ],
+  "source": "assets/lib/rocks_ph/geo/namaqualand_boulder_04.usdc",
+  "texture_fixes": 0
+ },
+ "namaqualand_boulder_05": {
+  "name": "namaqualand_boulder_05",
+  "file": "assets/lib/rocks_ph/namaqualand_boulder_05.usda",
+  "cls": "rock",
+  "phys": "rock",
+  "height": 0.535,
+  "radius": 0.681,
+  "size": [
+   1.359,
+   0.744,
+   0.535
+  ],
+  "source": "assets/lib/rocks_ph/geo/namaqualand_boulder_05.usdc",
+  "texture_fixes": 0
+ },
+ "namaqualand_boulder_06": {
+  "name": "namaqualand_boulder_06",
+  "file": "assets/lib/rocks_ph/namaqualand_boulder_06.usda",
+  "cls": "rock",
+  "phys": "rock",
+  "height": 0.65,
+  "radius": 0.604,
+  "size": [
+   0.675,
+   1.209,
+   0.65
+  ],
+  "source": "assets/lib/rocks_ph/geo/namaqualand_boulder_06.usdc",
+  "texture_fixes": 0
+ },
+ "rock_moss_set_01_rock01": {
+  "name": "rock_moss_set_01_rock01",
+  "file": "assets/lib/rocks_ph/rock_moss_set_01_rock01.usda",
+  "cls": "rock",
+  "phys": "rock",
+  "height": 1.473,
+  "radius": 1.684,
+  "size": [
+   2.238,
+   3.369,
+   1.473
+  ],
+  "source": "assets/lib/rocks_ph/geo/rock_moss_set_01_rock01.usdc",
+  "texture_fixes": 0
+ },
+ "rock_moss_set_01_rock02": {
+  "name": "rock_moss_set_01_rock02",
+  "file": "assets/lib/rocks_ph/rock_moss_set_01_rock02.usda",
+  "cls": "rock",
+  "phys": "rock",
+  "height": 1.262,
+  "radius": 1.632,
+  "size": [
+   2.655,
+   3.264,
+   1.262
+  ],
+  "source": "assets/lib/rocks_ph/geo/rock_moss_set_01_rock02.usdc",
+  "texture_fixes": 0
+ },
+ "rock_moss_set_01_rock03": {
+  "name": "rock_moss_set_01_rock03",
+  "file": "assets/lib/rocks_ph/rock_moss_set_01_rock03.usda",
+  "cls": "rock",
+  "phys": "rock",
+  "height": 1.1,
+  "radius": 1.054,
+  "size": [
+   2.109,
+   2.08,
+   1.1
+  ],
+  "source": "assets/lib/rocks_ph/geo/rock_moss_set_01_rock03.usdc",
+  "texture_fixes": 0
+ },
+ "rock_moss_set_01_rock04": {
+  "name": "rock_moss_set_01_rock04",
+  "file": "assets/lib/rocks_ph/rock_moss_set_01_rock04.usda",
+  "cls": "rock",
+  "phys": "rock",
+  "height": 1.768,
+  "radius": 1.064,
+  "size": [
+   2.128,
+   1.965,
+   1.768
+  ],
+  "source": "assets/lib/rocks_ph/geo/rock_moss_set_01_rock04.usdc",
+  "texture_fixes": 0
+ },
+ "rock_moss_set_01_rock05": {
+  "name": "rock_moss_set_01_rock05",
+  "file": "assets/lib/rocks_ph/rock_moss_set_01_rock05.usda",
+  "cls": "rock",
+  "phys": "rock",
+  "height": 1.205,
+  "radius": 1.499,
+  "size": [
+   1.817,
+   2.999,
+   1.205
+  ],
+  "source": "assets/lib/rocks_ph/geo/rock_moss_set_01_rock05.usdc",
+  "texture_fixes": 0
+ },
+ "rock_moss_set_01_rock06": {
+  "name": "rock_moss_set_01_rock06",
+  "file": "assets/lib/rocks_ph/rock_moss_set_01_rock06.usda",
+  "cls": "rock",
+  "phys": "rock",
+  "height": 1.262,
+  "radius": 1.379,
+  "size": [
+   2.126,
+   2.757,
+   1.262
+  ],
+  "source": "assets/lib/rocks_ph/geo/rock_moss_set_01_rock06.usdc",
+  "texture_fixes": 0
+ },
+ "rock_moss_set_02_rock07": {
+  "name": "rock_moss_set_02_rock07",
+  "file": "assets/lib/rocks_ph/rock_moss_set_02_rock07.usda",
+  "cls": "rock",
+  "phys": "rock",
+  "height": 0.745,
+  "radius": 0.847,
+  "size": [
+   1.693,
+   1.215,
+   0.745
+  ],
+  "source": "assets/lib/rocks_ph/geo/rock_moss_set_02_rock07.usdc",
+  "texture_fixes": 0
+ },
+ "rock_moss_set_02_rock08": {
+  "name": "rock_moss_set_02_rock08",
+  "file": "assets/lib/rocks_ph/rock_moss_set_02_rock08.usda",
+  "cls": "rock",
+  "phys": "rock",
+  "height": 0.529,
+  "radius": 0.603,
+  "size": [
+   1.206,
+   0.984,
+   0.529
+  ],
+  "source": "assets/lib/rocks_ph/geo/rock_moss_set_02_rock08.usdc",
+  "texture_fixes": 0
+ },
+ "rock_moss_set_02_rock09": {
+  "name": "rock_moss_set_02_rock09",
+  "file": "assets/lib/rocks_ph/rock_moss_set_02_rock09.usda",
+  "cls": "rock",
+  "phys": "rock",
+  "height": 0.61,
+  "radius": 0.814,
+  "size": [
+   1.629,
+   1.011,
+   0.61
+  ],
+  "source": "assets/lib/rocks_ph/geo/rock_moss_set_02_rock09.usdc",
+  "texture_fixes": 0
+ },
+ "rock_moss_set_02_rock10": {
+  "name": "rock_moss_set_02_rock10",
+  "file": "assets/lib/rocks_ph/rock_moss_set_02_rock10.usda",
+  "cls": "rock",
+  "phys": "rock",
+  "height": 0.768,
+  "radius": 1.101,
+  "size": [
+   2.203,
+   1.552,
+   0.768
+  ],
+  "source": "assets/lib/rocks_ph/geo/rock_moss_set_02_rock10.usdc",
+  "texture_fixes": 0
+ },
+ "rock_moss_set_02_rock11": {
+  "name": "rock_moss_set_02_rock11",
+  "file": "assets/lib/rocks_ph/rock_moss_set_02_rock11.usda",
+  "cls": "rock",
+  "phys": "rock",
+  "height": 1.311,
+  "radius": 0.977,
+  "size": [
+   1.954,
+   1.529,
+   1.311
+  ],
+  "source": "assets/lib/rocks_ph/geo/rock_moss_set_02_rock11.usdc",
+  "texture_fixes": 0
+ },
+ "rock_moss_set_02_rock12": {
+  "name": "rock_moss_set_02_rock12",
+  "file": "assets/lib/rocks_ph/rock_moss_set_02_rock12.usda",
+  "cls": "rock",
+  "phys": "rock",
+  "height": 0.736,
+  "radius": 0.79,
+  "size": [
+   1.58,
+   1.443,
+   0.736
+  ],
+  "source": "assets/lib/rocks_ph/geo/rock_moss_set_02_rock12.usdc",
+  "texture_fixes": 0
+ },
+ "rock_moss_set_02_rock13": {
+  "name": "rock_moss_set_02_rock13",
+  "file": "assets/lib/rocks_ph/rock_moss_set_02_rock13.usda",
+  "cls": "rock",
+  "phys": "rock",
+  "height": 1.256,
+  "radius": 1.046,
+  "size": [
+   2.091,
+   1.138,
+   1.256
+  ],
+  "source": "assets/lib/rocks_ph/geo/rock_moss_set_02_rock13.usdc",
+  "texture_fixes": 0
+ },
+ "namaqualand_cliff_01": {
+  "name": "namaqualand_cliff_01",
+  "file": "assets/lib/rocks_ph/namaqualand_cliff_01.usda",
+  "cls": "rock",
+  "phys": "rock",
+  "height": 4.965,
+  "radius": 4.14,
+  "size": [
+   8.279,
+   4.387,
+   4.965
+  ],
+  "source": "assets/lib/rocks_ph/geo/namaqualand_cliff_01.usdc",
+  "texture_fixes": 0
+ },
+ "rock_face_01": {
+  "name": "rock_face_01",
+  "file": "assets/lib/rocks_ph/rock_face_01.usda",
+  "cls": "rock",
+  "phys": "rock",
+  "height": 4.98,
+  "radius": 3.554,
+  "size": [
+   7.108,
+   5.624,
+   4.98
+  ],
+  "source": "assets/lib/rocks_ph/geo/rock_face_01.usdc",
+  "texture_fixes": 0
+ },
+ "rock_face_02": {
+  "name": "rock_face_02",
+  "file": "assets/lib/rocks_ph/rock_face_02.usda",
+  "cls": "rock",
+  "phys": "rock",
+  "height": 4.734,
+  "radius": 2.435,
+  "size": [
+   4.87,
+   3.473,
+   4.734
+  ],
+  "source": "assets/lib/rocks_ph/geo/rock_face_02.usdc",
+  "texture_fixes": 0
+ },
+ "namaqualand_boulders_01_a": {
+  "name": "namaqualand_boulders_01_a",
+  "file": "assets/lib/rocks_ph/namaqualand_boulders_01_a.usda",
+  "cls": "debris",
+  "phys": "rock",
+  "height": 0.252,
+  "radius": 0.276,
+  "size": [
+   0.363,
+   0.551,
+   0.252
+  ],
+  "source": "assets/lib/rocks_ph/geo/namaqualand_boulders_01_a.usdc",
+  "texture_fixes": 0,
+  "volume": 0.02273
+ },
+ "namaqualand_boulders_01_b": {
+  "name": "namaqualand_boulders_01_b",
+  "file": "assets/lib/rocks_ph/namaqualand_boulders_01_b.usda",
+  "cls": "debris",
+  "phys": "rock",
+  "height": 0.209,
+  "radius": 0.293,
+  "size": [
+   0.339,
+   0.586,
+   0.209
+  ],
+  "source": "assets/lib/rocks_ph/geo/namaqualand_boulders_01_b.usdc",
+  "texture_fixes": 0,
+  "volume": 0.018959
+ },
+ "namaqualand_rocks_01_a": {
+  "name": "namaqualand_rocks_01_a",
+  "file": "assets/lib/rocks_ph/namaqualand_rocks_01_a.usda",
+  "cls": "debris",
+  "phys": "rock",
+  "height": 0.152,
+  "radius": 0.114,
+  "size": [
+   0.226,
+   0.215,
+   0.152
+  ],
+  "source": "assets/lib/rocks_ph/geo/namaqualand_rocks_01_a.usdc",
+  "texture_fixes": 0,
+  "volume": 0.003409
+ },
+ "namaqualand_rocks_01_b": {
+  "name": "namaqualand_rocks_01_b",
+  "file": "assets/lib/rocks_ph/namaqualand_rocks_01_b.usda",
+  "cls": "debris",
+  "phys": "rock",
+  "height": 0.082,
+  "radius": 0.109,
+  "size": [
+   0.218,
+   0.163,
+   0.082
+  ],
+  "source": "assets/lib/rocks_ph/geo/namaqualand_rocks_01_b.usdc",
+  "texture_fixes": 0,
+  "volume": 0.001471
+ },
+ "namaqualand_rocks_01_c": {
+  "name": "namaqualand_rocks_01_c",
+  "file": "assets/lib/rocks_ph/namaqualand_rocks_01_c.usda",
+  "cls": "debris",
+  "phys": "rock",
+  "height": 0.085,
+  "radius": 0.107,
+  "size": [
+   0.213,
+   0.167,
+   0.085
+  ],
+  "source": "assets/lib/rocks_ph/geo/namaqualand_rocks_01_c.usdc",
+  "texture_fixes": 0,
+  "volume": 0.001569
+ },
+ "namaqualand_rocks_01_d": {
+  "name": "namaqualand_rocks_01_d",
+  "file": "assets/lib/rocks_ph/namaqualand_rocks_01_d.usda",
+  "cls": "debris",
+  "phys": "rock",
+  "height": 0.123,
+  "radius": 0.099,
+  "size": [
+   0.198,
+   0.156,
+   0.123
+  ],
+  "source": "assets/lib/rocks_ph/geo/namaqualand_rocks_01_d.usdc",
+  "texture_fixes": 0,
+  "volume": 0.001877
+ },
+ "rock_07": {
+  "name": "rock_07",
+  "file": "assets/lib/rocks_ph/rock_07.usda",
+  "cls": "debris",
+  "phys": "rock",
+  "height": 0.143,
+  "radius": 0.16,
+  "size": [
+   0.168,
+   0.32,
+   0.143
+  ],
+  "source": "assets/lib/rocks_ph/geo/rock_07.usdc",
+  "texture_fixes": 0,
+  "volume": 0.004388
+ },
+ "namaqualand_stones_01_a": {
+  "name": "namaqualand_stones_01_a",
+  "file": "assets/lib/rocks_ph/namaqualand_stones_01_a.usda",
+  "cls": "groundcover",
+  "phys": "rock",
+  "height": 0.038,
+  "radius": 0.038,
+  "size": [
+   0.076,
+   0.063,
+   0.038
+  ],
+  "source": "assets/lib/rocks_ph/geo/namaqualand_stones_01_a.usdc",
+  "texture_fixes": 0
+ },
+ "namaqualand_stones_01_b": {
+  "name": "namaqualand_stones_01_b",
+  "file": "assets/lib/rocks_ph/namaqualand_stones_01_b.usda",
+  "cls": "groundcover",
+  "phys": "rock",
+  "height": 0.083,
+  "radius": 0.075,
+  "size": [
+   0.151,
+   0.08,
+   0.084
+  ],
+  "source": "assets/lib/rocks_ph/geo/namaqualand_stones_01_b.usdc",
+  "texture_fixes": 0
+ },
+ "namaqualand_stones_01_c": {
+  "name": "namaqualand_stones_01_c",
+  "file": "assets/lib/rocks_ph/namaqualand_stones_01_c.usda",
+  "cls": "groundcover",
+  "phys": "rock",
+  "height": 0.056,
+  "radius": 0.052,
+  "size": [
+   0.103,
+   0.098,
+   0.056
+  ],
+  "source": "assets/lib/rocks_ph/geo/namaqualand_stones_01_c.usdc",
+  "texture_fixes": 0
+ },
+ "namaqualand_stones_01_d": {
+  "name": "namaqualand_stones_01_d",
+  "file": "assets/lib/rocks_ph/namaqualand_stones_01_d.usda",
+  "cls": "groundcover",
+  "phys": "rock",
+  "height": 0.037,
+  "radius": 0.057,
+  "size": [
+   0.115,
+   0.082,
+   0.037
+  ],
+  "source": "assets/lib/rocks_ph/geo/namaqualand_stones_01_d.usdc",
+  "texture_fixes": 0
+ },
+ "namaqualand_stones_01_e": {
+  "name": "namaqualand_stones_01_e",
+  "file": "assets/lib/rocks_ph/namaqualand_stones_01_e.usda",
+  "cls": "groundcover",
+  "phys": "rock",
+  "height": 0.077,
+  "radius": 0.056,
+  "size": [
+   0.11,
+   0.112,
+   0.077
+  ],
+  "source": "assets/lib/rocks_ph/geo/namaqualand_stones_01_e.usdc",
+  "texture_fixes": 0
+ },
+ "rock_09": {
+  "name": "rock_09",
+  "file": "assets/lib/rocks_ph/rock_09.usda",
+  "cls": "groundcover",
+  "phys": "rock",
+  "height": 0.033,
+  "radius": 0.072,
+  "size": [
+   0.074,
+   0.145,
+   0.033
+  ],
+  "source": "assets/lib/rocks_ph/geo/rock_09.usdc",
+  "texture_fixes": 0
+ },
+ "stone_01": {
+  "name": "stone_01",
+  "file": "assets/lib/rocks_ph/stone_01.usda",
+  "cls": "groundcover",
+  "phys": "rock",
+  "height": 0.071,
+  "radius": 0.073,
+  "size": [
+   0.146,
+   0.088,
+   0.071
+  ],
+  "source": "assets/lib/rocks_ph/geo/stone_01.usdc",
+  "texture_fixes": 0
+ },
+ "dead_tree_trunk": {
+  "name": "dead_tree_trunk",
+  "file": "assets/lib/wood/dead_tree_trunk.usda",
+  "cls": "log",
+  "phys": "wood",
+  "height": 0.289,
+  "radius": 1.525,
+  "size": [
+   3.051,
+   0.277,
+   0.289
+  ],
+  "source": "assets/lib/wood/geo/dead_tree_trunk.usdc",
+  "texture_fixes": 0
+ },
+ "dead_tree_trunk_02": {
+  "name": "dead_tree_trunk_02",
+  "file": "assets/lib/wood/dead_tree_trunk_02.usda",
+  "cls": "log",
+  "phys": "wood",
+  "height": 1.054,
+  "radius": 2.025,
+  "size": [
+   4.051,
+   1.05,
+   1.054
+  ],
+  "source": "assets/lib/wood/geo/dead_tree_trunk_02.usdc",
+  "texture_fixes": 0
+ },
+ "dead_quiver_trunk": {
+  "name": "dead_quiver_trunk",
+  "file": "assets/lib/wood/dead_quiver_trunk.usda",
+  "cls": "log",
+  "phys": "wood",
+  "height": 1.994,
+  "radius": 0.153,
+  "size": [
+   0.306,
+   0.268,
+   1.994
+  ],
+  "source": "assets/lib/wood/geo/dead_quiver_trunk.usdc",
+  "texture_fixes": 0
+ },
+ "tree_stump_01": {
+  "name": "tree_stump_01",
+  "file": "assets/lib/wood/tree_stump_01.usda",
+  "cls": "log",
+  "phys": "wood",
+  "height": 0.572,
+  "radius": 0.795,
+  "size": [
+   1.426,
+   1.59,
+   0.572
+  ],
+  "source": "assets/lib/wood/geo/tree_stump_01.usdc",
+  "texture_fixes": 0
+ },
+ "tree_stump_02": {
+  "name": "tree_stump_02",
+  "file": "assets/lib/wood/tree_stump_02.usda",
+  "cls": "log",
+  "phys": "wood",
+  "height": 0.523,
+  "radius": 0.761,
+  "size": [
+   1.522,
+   1.393,
+   0.523
+  ],
+  "source": "assets/lib/wood/geo/tree_stump_02.usdc",
+  "texture_fixes": 0
+ },
+ "dry_branches_medium_01_a": {
+  "name": "dry_branches_medium_01_a",
+  "file": "assets/lib/branches/dry_branches_medium_01_a.usda",
+  "cls": "debris",
+  "phys": "wood",
+  "height": 0.341,
+  "radius": 0.649,
+  "size": [
+   0.322,
+   1.297,
+   0.341
+  ],
+  "source": "assets/lib/branches/geo/dry_branches_medium_01_a.usdc",
+  "texture_fixes": 0,
+  "volume": 0.047399
+ },
+ "dry_branches_medium_01_b": {
+  "name": "dry_branches_medium_01_b",
+  "file": "assets/lib/branches/dry_branches_medium_01_b.usda",
+  "cls": "debris",
+  "phys": "wood",
+  "height": 0.141,
+  "radius": 0.519,
+  "size": [
+   0.151,
+   1.037,
+   0.142
+  ],
+  "source": "assets/lib/branches/geo/dry_branches_medium_01_b.usdc",
+  "texture_fixes": 0,
+  "volume": 0.007737
+ },
+ "dry_branches_medium_01_c": {
+  "name": "dry_branches_medium_01_c",
+  "file": "assets/lib/branches/dry_branches_medium_01_c.usda",
+  "cls": "debris",
+  "phys": "wood",
+  "height": 0.143,
+  "radius": 0.389,
+  "size": [
+   0.129,
+   0.777,
+   0.143
+  ],
+  "source": "assets/lib/branches/geo/dry_branches_medium_01_c.usdc",
+  "texture_fixes": 0,
+  "volume": 0.006135
+ },
+ "dead_quiver_branch_01": {
+  "name": "dead_quiver_branch_01",
+  "file": "assets/lib/branches/dead_quiver_branch_01.usda",
+  "cls": "debris",
+  "phys": "wood",
+  "height": 0.438,
+  "radius": 0.128,
+  "size": [
+   0.255,
+   0.226,
+   0.438
+  ],
+  "source": "assets/lib/branches/geo/dead_quiver_branch_01.usdc",
+  "texture_fixes": 0,
+  "volume": 0.006123
+ },
+ "dead_quiver_branch_02": {
+  "name": "dead_quiver_branch_02",
+  "file": "assets/lib/branches/dead_quiver_branch_02.usda",
+  "cls": "debris",
+  "phys": "wood",
+  "height": 0.524,
+  "radius": 0.143,
+  "size": [
+   0.285,
+   0.201,
+   0.524
+  ],
+  "source": "assets/lib/branches/geo/dead_quiver_branch_02.usdc",
+  "texture_fixes": 0,
+  "volume": 0.013454
+ },
+ "root_cluster_01": {
+  "name": "root_cluster_01",
+  "file": "assets/lib/roots/root_cluster_01.usda",
+  "cls": "log",
+  "phys": "wood",
+  "height": 1.508,
+  "radius": 2.061,
+  "size": [
+   4.123,
+   2.683,
+   1.508
+  ],
+  "source": "assets/lib/roots/geo/root_cluster_01.usdc",
+  "texture_fixes": 0
+ },
+ "root_cluster_02_a": {
+  "name": "root_cluster_02_a",
+  "file": "assets/lib/roots/root_cluster_02_a.usda",
+  "cls": "log",
+  "phys": "wood",
+  "height": 0.189,
+  "radius": 1.14,
+  "size": [
+   1.454,
+   2.279,
+   0.189
+  ],
+  "source": "assets/lib/roots/geo/root_cluster_02_a.usdc",
+  "texture_fixes": 0
+ },
+ "pine_roots_a": {
+  "name": "pine_roots_a",
+  "file": "assets/lib/roots/pine_roots_a.usda",
+  "cls": "log",
+  "phys": "wood",
+  "height": 0.143,
+  "radius": 0.87,
+  "size": [
+   1.739,
+   0.826,
+   0.143
+  ],
+  "source": "assets/lib/roots/geo/pine_roots_a.usdc",
+  "texture_fixes": 0
+ },
+ "pine_roots_b": {
+  "name": "pine_roots_b",
+  "file": "assets/lib/roots/pine_roots_b.usda",
+  "cls": "log",
+  "phys": "wood",
+  "height": 0.146,
+  "radius": 0.814,
+  "size": [
+   1.629,
+   0.993,
+   0.146
+  ],
+  "source": "assets/lib/roots/geo/pine_roots_b.usdc",
+  "texture_fixes": 0
+ },
+ "single_root": {
+  "name": "single_root",
+  "file": "assets/lib/roots/single_root.usda",
+  "cls": "log",
+  "phys": "wood",
+  "height": 0.178,
+  "radius": 0.918,
+  "size": [
+   0.555,
+   1.836,
+   0.178
+  ],
+  "source": "assets/lib/roots/geo/single_root.usdc",
+  "texture_fixes": 0
+ },
+ "root_cluster_02_b": {
+  "name": "root_cluster_02_b",
+  "file": "assets/lib/roots/root_cluster_02_b.usda",
+  "cls": "groundcover",
+  "phys": "wood",
+  "height": 0.089,
+  "radius": 0.391,
+  "size": [
+   0.327,
+   0.782,
+   0.089
+  ],
+  "source": "assets/lib/roots/geo/root_cluster_02_b.usdc",
+  "texture_fixes": 0
+ },
+ "root_cluster_02_d": {
+  "name": "root_cluster_02_d",
+  "file": "assets/lib/roots/root_cluster_02_d.usda",
+  "cls": "groundcover",
+  "phys": "wood",
+  "height": 0.113,
+  "radius": 0.488,
+  "size": [
+   0.313,
+   0.977,
+   0.113
+  ],
+  "source": "assets/lib/roots/geo/root_cluster_02_d.usdc",
+  "texture_fixes": 0
+ },
+ "root_cluster_02_f": {
+  "name": "root_cluster_02_f",
+  "file": "assets/lib/roots/root_cluster_02_f.usda",
+  "cls": "groundcover",
+  "phys": "wood",
+  "height": 0.138,
+  "radius": 0.625,
+  "size": [
+   0.329,
+   1.25,
+   0.138
+  ],
+  "source": "assets/lib/roots/geo/root_cluster_02_f.usdc",
+  "texture_fixes": 0
+ },
+ "fern_02_a": {
+  "name": "fern_02_a",
+  "file": "assets/lib/plants_ph/fern_02_a.usda",
+  "cls": "groundcover",
+  "phys": "grass",
+  "height": 0.287,
+  "radius": 0.307,
+  "size": [
+   0.552,
+   0.613,
+   0.287
+  ],
+  "source": "assets/lib/plants_ph/geo/fern_02_a.usdc",
+  "texture_fixes": 0
+ },
+ "fern_02_b": {
+  "name": "fern_02_b",
+  "file": "assets/lib/plants_ph/fern_02_b.usda",
+  "cls": "groundcover",
+  "phys": "grass",
+  "height": 0.428,
+  "radius": 0.495,
+  "size": [
+   0.99,
+   0.894,
+   0.428
+  ],
+  "source": "assets/lib/plants_ph/geo/fern_02_b.usdc",
+  "texture_fixes": 0
+ },
+ "fern_02_c": {
+  "name": "fern_02_c",
+  "file": "assets/lib/plants_ph/fern_02_c.usda",
+  "cls": "groundcover",
+  "phys": "grass",
+  "height": 0.349,
+  "radius": 0.437,
+  "size": [
+   0.874,
+   0.765,
+   0.349
+  ],
+  "source": "assets/lib/plants_ph/geo/fern_02_c.usdc",
+  "texture_fixes": 0
+ },
+ "fern_02_d": {
+  "name": "fern_02_d",
+  "file": "assets/lib/plants_ph/fern_02_d.usda",
+  "cls": "groundcover",
+  "phys": "grass",
+  "height": 0.213,
+  "radius": 0.297,
+  "size": [
+   0.573,
+   0.593,
+   0.213
+  ],
+  "source": "assets/lib/plants_ph/geo/fern_02_d.usdc",
+  "texture_fixes": 0
+ },
+ "wild_rooibos_bush_a": {
+  "name": "wild_rooibos_bush_a",
+  "file": "assets/lib/plants_ph/wild_rooibos_bush_a.usda",
+  "cls": "shrub_woody",
+  "phys": "wood",
+  "height": 0.539,
+  "radius": 0.422,
+  "size": [
+   0.697,
+   0.843,
+   0.539
+  ],
+  "source": "assets/lib/plants_ph/geo/wild_rooibos_bush_a.usdc",
+  "texture_fixes": 0,
+  "core_r": 0.169,
+  "core_h": 0.378
+ },
+ "wild_rooibos_bush_b": {
+  "name": "wild_rooibos_bush_b",
+  "file": "assets/lib/plants_ph/wild_rooibos_bush_b.usda",
+  "cls": "shrub_woody",
+  "phys": "wood",
+  "height": 0.541,
+  "radius": 0.262,
+  "size": [
+   0.524,
+   0.475,
+   0.541
+  ],
+  "source": "assets/lib/plants_ph/geo/wild_rooibos_bush_b.usdc",
+  "texture_fixes": 0,
+  "core_r": 0.12,
+  "core_h": 0.379
+ },
+ "wild_rooibos_bush_c": {
+  "name": "wild_rooibos_bush_c",
+  "file": "assets/lib/plants_ph/wild_rooibos_bush_c.usda",
+  "cls": "shrub_woody",
+  "phys": "wood",
+  "height": 0.448,
+  "radius": 0.236,
+  "size": [
+   0.425,
+   0.472,
+   0.448
+  ],
+  "source": "assets/lib/plants_ph/geo/wild_rooibos_bush_c.usdc",
+  "texture_fixes": 0,
+  "core_r": 0.12,
+  "core_h": 0.35
+ },
+ "shrub_02_a": {
+  "name": "shrub_02_a",
+  "file": "assets/lib/plants_ph/shrub_02_a.usda",
+  "cls": "shrub_woody",
+  "phys": "wood",
+  "height": 1.372,
+  "radius": 0.667,
+  "size": [
+   1.066,
+   1.333,
+   1.372
+  ],
+  "source": "assets/lib/plants_ph/geo/shrub_02_a.usdc",
+  "texture_fixes": 0,
+  "core_r": 0.267,
+  "core_h": 0.961
+ },
+ "shrub_02_b": {
+  "name": "shrub_02_b",
+  "file": "assets/lib/plants_ph/shrub_02_b.usda",
+  "cls": "shrub_woody",
+  "phys": "wood",
+  "height": 1.224,
+  "radius": 0.52,
+  "size": [
+   0.902,
+   1.04,
+   1.224
+  ],
+  "source": "assets/lib/plants_ph/geo/shrub_02_b.usdc",
+  "texture_fixes": 0,
+  "core_r": 0.208,
+  "core_h": 0.857
+ },
+ "shrub_02_c": {
+  "name": "shrub_02_c",
+  "file": "assets/lib/plants_ph/shrub_02_c.usda",
+  "cls": "shrub_woody",
+  "phys": "wood",
+  "height": 1.068,
+  "radius": 0.928,
+  "size": [
+   1.436,
+   1.857,
+   1.068
+  ],
+  "source": "assets/lib/plants_ph/geo/shrub_02_c.usdc",
+  "texture_fixes": 0,
+  "core_r": 0.371,
+  "core_h": 0.748
+ },
+ "shrub_02_d": {
+  "name": "shrub_02_d",
+  "file": "assets/lib/plants_ph/shrub_02_d.usda",
+  "cls": "shrub_woody",
+  "phys": "wood",
+  "height": 0.999,
+  "radius": 0.446,
+  "size": [
+   0.878,
+   0.892,
+   0.999
+  ],
+  "source": "assets/lib/plants_ph/geo/shrub_02_d.usdc",
+  "texture_fixes": 0,
+  "core_r": 0.178,
+  "core_h": 0.699
+ },
+ "shrub_03_a": {
+  "name": "shrub_03_a",
+  "file": "assets/lib/plants_ph/shrub_03_a.usda",
+  "cls": "groundcover",
+  "phys": "grass",
+  "height": 0.403,
+  "radius": 0.1,
+  "size": [
+   0.201,
+   0.151,
+   0.403
+  ],
+  "source": "assets/lib/plants_ph/geo/shrub_03_a.usdc",
+  "texture_fixes": 0
+ },
+ "shrub_03_b": {
+  "name": "shrub_03_b",
+  "file": "assets/lib/plants_ph/shrub_03_b.usda",
+  "cls": "groundcover",
+  "phys": "grass",
+  "height": 0.353,
+  "radius": 0.092,
+  "size": [
+   0.184,
+   0.123,
+   0.353
+  ],
+  "source": "assets/lib/plants_ph/geo/shrub_03_b.usdc",
+  "texture_fixes": 0
+ },
+ "shrub_04_c": {
+  "name": "shrub_04_c",
+  "file": "assets/lib/plants_ph/shrub_04_c.usda",
+  "cls": "groundcover",
+  "phys": "grass",
+  "height": 0.28,
+  "radius": 0.084,
+  "size": [
+   0.156,
+   0.169,
+   0.28
+  ],
+  "source": "assets/lib/plants_ph/geo/shrub_04_c.usdc",
+  "texture_fixes": 0
+ },
+ "shrub_04_d": {
+  "name": "shrub_04_d",
+  "file": "assets/lib/plants_ph/shrub_04_d.usda",
+  "cls": "groundcover",
+  "phys": "grass",
+  "height": 0.273,
+  "radius": 0.109,
+  "size": [
+   0.218,
+   0.187,
+   0.273
+  ],
+  "source": "assets/lib/plants_ph/geo/shrub_04_d.usdc",
+  "texture_fixes": 0
+ },
+ "ms_wk1ncbxja_VarC_LOD2": {
+  "name": "ms_wk1ncbxja_VarC_LOD2",
+  "file": "assets/lib/plants_ms/ms_wk1ncbxja_VarC_LOD2.usda",
+  "cls": "shrub_woody",
+  "phys": "wood",
+  "height": 2.883,
+  "radius": 1.596,
+  "size": [
+   3.193,
+   2.91,
+   2.883
+  ],
+  "source": "assets/lib/plants_ms/geo/ms_wk1ncbxja_VarC_LOD2.usdc",
+  "texture_fixes": 0,
+  "core_r": 0.639,
+  "core_h": 1.5
+ },
+ "ms_wk1ncbxja_VarE_LOD2": {
+  "name": "ms_wk1ncbxja_VarE_LOD2",
+  "file": "assets/lib/plants_ms/ms_wk1ncbxja_VarE_LOD2.usda",
+  "cls": "shrub_woody",
+  "phys": "wood",
+  "height": 2.605,
+  "radius": 1.145,
+  "size": [
+   2.29,
+   2.091,
+   2.605
+  ],
+  "source": "assets/lib/plants_ms/geo/ms_wk1ncbxja_VarE_LOD2.usdc",
+  "texture_fixes": 0,
+  "core_r": 0.458,
+  "core_h": 1.5
+ },
+ "ms_wk1ncbxja_VarA_LOD2": {
+  "name": "ms_wk1ncbxja_VarA_LOD2",
+  "file": "assets/lib/plants_ms/ms_wk1ncbxja_VarA_LOD2.usda",
+  "cls": "shrub_woody",
+  "phys": "wood",
+  "height": 1.741,
+  "radius": 0.71,
+  "size": [
+   1.42,
+   1.295,
+   1.741
+  ],
+  "source": "assets/lib/plants_ms/geo/ms_wk1ncbxja_VarA_LOD2.usdc",
+  "texture_fixes": 0,
+  "core_r": 0.284,
+  "core_h": 1.218
+ },
+ "ms_uddmcgbia_VarA_LOD1": {
+  "name": "ms_uddmcgbia_VarA_LOD1",
+  "file": "assets/lib/plants_ms/ms_uddmcgbia_VarA_LOD1.usda",
+  "cls": "groundcover",
+  "phys": "grass",
+  "height": 0.622,
+  "radius": 0.239,
+  "size": [
+   0.423,
+   0.478,
+   0.622
+  ],
+  "source": "assets/lib/plants_ms/geo/ms_uddmcgbia_VarA_LOD1.usdc",
+  "texture_fixes": 0
+ },
+ "ms_uddmcgbia_VarF_LOD1": {
+  "name": "ms_uddmcgbia_VarF_LOD1",
+  "file": "assets/lib/plants_ms/ms_uddmcgbia_VarF_LOD1.usda",
+  "cls": "groundcover",
+  "phys": "grass",
+  "height": 0.427,
+  "radius": 0.237,
+  "size": [
+   0.474,
+   0.408,
+   0.427
+  ],
+  "source": "assets/lib/plants_ms/geo/ms_uddmcgbia_VarF_LOD1.usdc",
+  "texture_fixes": 0
+ }
+}

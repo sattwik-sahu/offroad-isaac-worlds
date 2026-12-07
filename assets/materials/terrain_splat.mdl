@@ -1,0 +1,103 @@
+/******************************************************************************
+ * TerrainSplat4 : 4-layer splat-map terrain material for the off-road worlds.
+ *
+ *  - texture coordinate 0 (primvars:st)  : world XY in metres (tiling space)
+ *  - texture coordinate 1 (primvars:st1) : 0..1 across the 200 m map (splat-map space)
+ *  - splat map RGBA = weights of layers 0..3 (normalised in-shader)
+ *  - each layer: albedo / normal (OpenGL, tangent space) / roughness, tiled every tile_i metres
+ *  - anti-tiling: every layer is sampled at two rotated scales and blended
+ *  - wetness: darkens albedo and lowers roughness (post-rain look), modulated per layer
+ ******************************************************************************/
+mdl 1.6;
+
+import ::df::*;
+import ::tex::*;
+import ::state::*;
+import ::math::*;
+import ::base::*;
+import ::anno::*;
+
+float3 sample_rgb(uniform texture_2d t, float2 uv)
+{
+    return tex::lookup_float3(t, uv, tex::wrap_repeat, tex::wrap_repeat);
+}
+
+float2 rot(float2 uv, float a)
+{
+    float c = math::cos(a);
+    float s = math::sin(a);
+    return float2(uv.x * c - uv.y * s, uv.x * s + uv.y * c);
+}
+
+export material TerrainSplat4(
+    uniform texture_2d splat_map = texture_2d() [[ anno::display_name("Splat map (RGBA weights)") ]],
+    uniform texture_2d albedo_0 = texture_2d(), uniform texture_2d normal_0 = texture_2d(), uniform texture_2d rough_0 = texture_2d(),
+    uniform float tile_0 = 4.0, uniform float tint_0 = 1.0, uniform float wet_0 = 1.0,
+    uniform texture_2d albedo_1 = texture_2d(), uniform texture_2d normal_1 = texture_2d(), uniform texture_2d rough_1 = texture_2d(),
+    uniform float tile_1 = 4.0, uniform float tint_1 = 1.0, uniform float wet_1 = 1.0,
+    uniform texture_2d albedo_2 = texture_2d(), uniform texture_2d normal_2 = texture_2d(), uniform texture_2d rough_2 = texture_2d(),
+    uniform float tile_2 = 4.0, uniform float tint_2 = 1.0, uniform float wet_2 = 1.0,
+    uniform texture_2d albedo_3 = texture_2d(), uniform texture_2d normal_3 = texture_2d(), uniform texture_2d rough_3 = texture_2d(),
+    uniform float tile_3 = 4.0, uniform float tint_3 = 1.0, uniform float wet_3 = 1.0,
+    uniform float wetness = 0.0 [[ anno::hard_range(0.0, 1.0) ]],
+    uniform float normal_strength = 1.0,
+    uniform float macro_variation = 0.15,
+    uniform float blend_sharpness = 6.0 [[ anno::description("height/contrast blend exponent: 1 = linear, 4-8 = natural crisp transitions") ]]
+)
+= let {
+    float2 wuv = float2(state::texture_coordinate(0).x, state::texture_coordinate(0).y);
+    float2 suv = float2(state::texture_coordinate(1).x, state::texture_coordinate(1).y);
+    float4 w4 = tex::lookup_float4(splat_map, suv, tex::wrap_clamp, tex::wrap_clamp);
+    float wsum = math::max(w4.x + w4.y + w4.z + w4.w, 1e-4);
+    float4 w = w4 / wsum;
+
+    // two-scale, rotated sampling breaks visible repetition
+    float2 a0 = wuv / tile_0;  float2 b0 = rot(wuv, 0.73) / (tile_0 * 2.71);
+    float2 a1 = wuv / tile_1;  float2 b1 = rot(wuv, 1.91) / (tile_1 * 2.53);
+    float2 a2 = wuv / tile_2;  float2 b2 = rot(wuv, 2.67) / (tile_2 * 2.89);
+    float2 a3 = wuv / tile_3;  float2 b3 = rot(wuv, 4.13) / (tile_3 * 2.37);
+
+    float3 c0 = math::lerp(sample_rgb(albedo_0, a0), sample_rgb(albedo_0, b0), 0.4) * tint_0;
+    float3 c1 = math::lerp(sample_rgb(albedo_1, a1), sample_rgb(albedo_1, b1), 0.4) * tint_1;
+    float3 c2 = math::lerp(sample_rgb(albedo_2, a2), sample_rgb(albedo_2, b2), 0.4) * tint_2;
+    float3 c3 = math::lerp(sample_rgb(albedo_3, a3), sample_rgb(albedo_3, b3), 0.4) * tint_3;
+
+    float r0 = math::lerp(sample_rgb(rough_0, a0).x, sample_rgb(rough_0, b0).x, 0.4);
+    float r1 = math::lerp(sample_rgb(rough_1, a1).x, sample_rgb(rough_1, b1).x, 0.4);
+    float r2 = math::lerp(sample_rgb(rough_2, a2).x, sample_rgb(rough_2, b2).x, 0.4);
+    float r3 = math::lerp(sample_rgb(rough_3, a3).x, sample_rgb(rough_3, b3).x, 0.4);
+
+    float3 n0 = sample_rgb(normal_0, a0) * 2.0 - 1.0;
+    float3 n1 = sample_rgb(normal_1, a1) * 2.0 - 1.0;
+    float3 n2 = sample_rgb(normal_2, a2) * 2.0 - 1.0;
+    float3 n3 = sample_rgb(normal_3, a3) * 2.0 - 1.0;
+
+    // low-frequency macro variation from the second (large) sample keeps big areas from looking flat
+    float macro = 1.0 + macro_variation * (sample_rgb(albedo_0, wuv / 47.0).x - 0.5);
+
+    // height blend: albedo luminance acts as a pseudo height so pebbles/grass tufts poke through first
+    float4 hgt = float4(math::luminance(c0), math::luminance(c1), math::luminance(c2), math::luminance(c3));
+    float4 hw = w * (0.35 + hgt);
+    float4 hp = math::pow(hw / math::max(math::max(math::max(hw.x, hw.y), math::max(hw.z, hw.w)), 1e-4), blend_sharpness) * math::step(float4(1e-3), w);
+    float4 wb = hp / math::max(hp.x + hp.y + hp.z + hp.w, 1e-4);
+
+    float3 albedo_raw = (c0 * wb.x + c1 * wb.y + c2 * wb.z + c3 * wb.w) * macro;
+    float rough_raw = r0 * wb.x + r1 * wb.y + r2 * wb.z + r3 * wb.w;
+    float wet_l = wetness * (wet_0 * w.x + wet_1 * w.y + wet_2 * w.z + wet_3 * w.w);
+    float3 albedo = albedo_raw * (1.0 - 0.45 * wet_l);
+    float rough = math::clamp(rough_raw * (1.0 - 0.6 * wet_l), 0.08, 1.0);
+
+    float3 nt_raw = n0 * wb.x + n1 * wb.y + n2 * wb.z + n3 * wb.w;
+    float3 nt = math::normalize(float3(nt_raw.x * normal_strength, nt_raw.y * normal_strength, math::max(nt_raw.z, 0.05)));
+    float3 nrm = math::normalize(state::texture_tangent_u(0) * nt.x + state::texture_tangent_v(0) * nt.y
+                                 + state::normal() * nt.z);
+
+    bsdf diffuse = df::diffuse_reflection_bsdf(tint: color(math::clamp(albedo, 0.0, 1.0)));
+    bsdf spec = df::microfacet_ggx_smith_bsdf(roughness_u: rough * rough, roughness_v: rough * rough,
+                                              tint: color(1.0), mode: df::scatter_reflect);
+} in material(
+    surface: material_surface(
+        scattering: df::fresnel_layer(ior: 1.45 + 0.1 * wet_l, weight: 1.0, layer: spec, base: diffuse)
+    ),
+    geometry: material_geometry(normal: nrm)
+);
