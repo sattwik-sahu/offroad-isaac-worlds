@@ -1,0 +1,124 @@
+# Generating a world
+
+A world is fully described by one YAML file in `configs/`. The generator is deterministic for a given `seed`, so
+the same config always produces the same world.
+
+```bash
+tools/build_world.sh configs/w3_foothills_morning.yaml --no-tour --no-bench
+```
+
+`build_world.sh` runs the whole pipeline for one world:
+
+```mermaid
+flowchart LR
+  A[generate_world.py<br/>terrain, water, negative obstacles,<br/>scatter, routes, USD layers, nav data] --> B[settle_dynamic.py<br/>3 s PhysX drop of loose debris,<br/>poses baked back]
+  B --> C[make_views.py<br/>preview camera views]
+  C -. --previews .-> D[render_views.py]
+  C -. default .-> E[FPS bench: RTX camera + LiDAR]
+```
+
+| Flag | Effect |
+|---|---|
+| `--no-tour` | skip the fly-through video (slow; not needed for navigation) |
+| `--no-bench` | skip the 60 s FPS benchmark |
+| `--previews` | render the preview stills into `worlds/<w>/previews/` |
+
+To save a world under a different name or folder (e.g. for a launch file), simply copy the folder — every asset
+path inside is relative — or *flatten* it into one file:
+
+```bash
+~/isaacsim/python.sh -c "
+from pxr import Usd
+Usd.Stage.Open('worlds/w3_foothills_morning/w3_foothills_morning.usda').Export('/data/w3_flat.usd')"
+```
+
+!!! tip "Keep `nav/` next to the world"
+    `spawn_sim.py` reads `nav/heightmap.npy` next to the world file to place the robot on the terrain. If you
+    export the world elsewhere, copy `nav/` along (or pass `z:=` explicitly). Without it, the ground height is
+    found with a downward physics raycast instead.
+
+## 1. Asset library
+
+The generator places *wrappers* from `assets/lib/` — small USD files in metres that reference the source asset
+(the visual, made instanceable) and add a collision proxy plus metadata (`offroad:cls`, height, footprint
+radius, trunk radius, physics material). They are built once from the source packs:
+
+```bash
+export OFFROAD_ASSET_ROOT=/path/to/Assets          # Vegetation/, Megascans kit, External_CC0/
+source tools/usd_env.sh
+~/isaacsim/python.sh tools/convert_fbx.py           # Megascans FBX -> USD (metres, Z-up)
+kpy tools/fetch_cc0.py                              # CC0 logs, boulders, ground textures, HDRIs (Poly Haven, ambientCG)
+kpy tools/normalize_assets.py                       # units / axis / pivots
+kpy tools/build_asset_lib.py                        # wrappers + collision proxies -> assets/lib, assets/catalog/library.json
+```
+
+`tools/asset_registry.py` is the list of every asset with its class (`tree`, `boulder`, `log`, `shrub_solid`,
+`shrub_woody`, `shrub_soft`, `groundcover`, ...), physics material and scale range. The class decides the
+collider — see [Collision model](collisions.md).
+
+## 2. Config reference
+
+```yaml title="configs/w2_woodland_dry.yaml (abridged)"
+name: w2_woodland_dry
+seed: 2002
+spawn: {xy: [-44.0, -43.0], size: 10.0, yaw_deg: 45.0}       # flattened obstacle-free pad
+goals: [[43.0, 42.0], [51.0, -17.0], [-13.0, 50.0], ...]     # every goal must be reachable (A* check)
+
+terrain:
+  size: 120.0        # drivable square (m)
+  res: 0.25          # grid (m); also the collision triangle size
+  relief: 0.85       # global relief factor
+  base:  {scale: 150.0, amp: 6.0}     # fBm octaves ...
+  hills: {scale: 55.0,  amp: 2.2}
+  mounds: {cell: 14.0, amp: 0.6, radius: 4.0, mask_scale: 60.0}
+  erosion: {k: 0.0015, iters: 3, max_cut: 0.4, width_m: 1.2}
+
+surfaces:            # 4 splat layers; each picks a texture and a PHYSICS material
+  - {name: dry_soil,  tex: "ms:xbrgaba",          phys: dry_soil}
+  - {name: dry_grass, tex: "ms:xbreagf",          phys: grass, rule: {noise: {...}, slope: [8, 16, -1]}}
+  - {name: gravel,    tex: "ph:gravel_ground_01", phys: gravel, rule: {slope: [6, 11]}}
+
+water: {ponds: 1, pond_radius: [6, 8], puddles: 3}
+negative_obstacles: {potholes: 5, ditches: 2}                 # see "Negative obstacles"
+dynamic: {logs: true, rock_max_m: 0.6}                         # loose debris as rigid bodies
+
+layers:              # scatter layers, placed in order (trees first)
+  - name: trees
+    density_per_ha: 26
+    species: {Black_Oak: 1.0, Scarlet_Oak: 0.5, Hawthorn: 0.45}
+    clump: {scale: 38.0, lo: -0.05, hi: 0.45, power: 1.5}
+lighting: {...}      # sun, HDRI dome, fog
+```
+
+| Key | Meaning |
+|---|---|
+| `seed` | changes everything random (terrain, scatter, routes) |
+| `spawn`, `goals` | robot start pad and goal points; routes spawn → goal are planned and verified |
+| `terrain.*` | noise octaves, mounds, hydraulic + thermal erosion; `relief` scales all heights |
+| `surfaces[].phys` | physics material of that ground layer: `mud`, `wet_soil`, `soil`, `dry_soil`, `sand`, `gravel`, `grass`, `rock`, `snow`, `ice` |
+| `water` | ponds and puddles carved into the terrain (`frozen: true` makes ice) |
+| `negative_obstacles` | dry potholes and ditches, see [Negative obstacles](negative-obstacles.md) |
+| `layers[]` | scatter layers: density per hectare, species weights, clumping, slope limits, route clearance |
+
+### Physics materials
+
+| Material | Static μ | Dynamic μ | Restitution |
+|---|---:|---:|---:|
+| mud | 0.45 | 0.35 | 0.0 |
+| wet_soil | 0.60 | 0.50 | 0.0 |
+| soil | 0.65 | 0.55 | 0.0 |
+| dry_soil | 0.70 | 0.60 | 0.0 |
+| sand | 0.55 | 0.45 | 0.0 |
+| gravel | 0.65 | 0.55 | 0.05 |
+| grass | 0.55 | 0.45 | 0.0 |
+| rock | 0.80 | 0.70 | 0.1 |
+| wood (logs, trunks) | 0.60 | 0.50 | 0.1 |
+| snow (packed) | 0.35 | 0.28 | 0.0 |
+| ice | 0.10 | 0.07 | 0.05 |
+
+(Combine mode *average*; all in `tools/generate_world.py`, `PHYS_MATERIALS`.)
+
+## 3. Private overlays
+
+Anything you do not want in a shared config can live in `configs/private/<same name>.yaml` (git-ignored). The
+generator deep-merges it over the public config when it exists — handy for experiment-specific variations.

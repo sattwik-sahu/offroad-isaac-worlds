@@ -1,5 +1,5 @@
 # generated data
-worlds/
+/worlds/
 assets/*
 !assets/materials/
 !assets/catalog/
@@ -8,9 +8,9 @@ assets/catalog/*
 robots/*/usd/
 robots/*/*.usda
 robots/warthog/warthog.urdf
-z/
-site/
-.venv/
+/z/
+/site/
+/.venv/
 __pycache__/
 *.pyc
 
