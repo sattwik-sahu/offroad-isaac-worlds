@@ -531,8 +531,8 @@
    1.026,
    3.074
   ],
-  "source": "../../Assets/Vegetation/Trees/Red_Cedar.usd",
-  "texture_fixes": 0,
+  "source": "assets/packs/Vegetation/Trees/Red_Cedar.usd",
+  "texture_fixes": 1,
   "trunk_r": 0.171,
   "trunk_xy": [
    -0.015,

@@ -37,8 +37,7 @@ from terrain import TerrainModel  # noqa: E402
 from pxr import Gf, Kind, Sdf, Usd, UsdGeom, UsdLux, UsdPhysics, UsdShade, Vt, PhysxSchema  # noqa: E402
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
-# source asset packs (NVIDIA Vegetation pack, Megascans kit, downloaded CC0 sets); override with OFFROAD_ASSET_ROOT
-ASSETS = os.environ.get("OFFROAD_ASSET_ROOT", os.path.normpath(os.path.join(ROOT, "..", "..", "Assets")))
+from paths import PACKS as ASSETS  # source packs (assets/packs, see tools/paths.py)  # noqa: E402
 LIB = json.load(open(f"{ROOT}/assets/catalog/library.json"))
 
 PHYS_MATERIALS = {  # static friction, dynamic friction, restitution
@@ -122,7 +121,7 @@ def resolve_surface_textures(tex_id):
         d = f"{ASSETS}/External_CC0/textures/{aid}"
         f = lambda key: next((os.path.join(d, x) for x in sorted(os.listdir(d)) if f"_{key}_" in x), None)  # noqa
         return {"albedo": f("diff") or f("diffuse") or f("col"), "normal": f("nor_gl"), "rough": f("rough")}
-    src = f"{ASSETS}/wakawaka/south_african_slate_quarry_high/{aid}"
+    src = f"{ASSETS}/megascans/{aid}"
     out = {}
     for key, pat in (("albedo", ("Albedo", "BaseColor")), ("normal", ("Normal",)), ("rough", ("Roughness",))):
         cand = [x for x in os.listdir(src) if any(f"_{p}." in x for p in pat)]
@@ -1537,6 +1536,9 @@ class World:
             log(f"easter eggs: {[e['kind'] for e in self.eggs.placed]}")
         root = self.write_root(layers)
         self.write_nav()
+        import experiments                      # spawn/goal pairs -> nav/experiments.yaml
+        ex = experiments.build(self.out, **self.cfg.get("experiments", {}))
+        log(f"experiments: {len(ex['pairs'])} spawn/goal pairs -> nav/experiments.yaml")
         log(f"DONE {root} in {time.time()-t0:.1f}s")
         return root
 
@@ -1562,15 +1564,6 @@ def main():
     ap.add_argument("--seed", type=int, default=None)
     a = ap.parse_args()
     cfg = yaml.safe_load(open(a.config))
-    # optional private overlay (git-ignored): configs/private/<same name>.yaml is deep-merged over the config
-    priv = os.path.join(os.path.dirname(os.path.abspath(a.config)), "private", os.path.basename(a.config))
-    if os.path.exists(priv):
-        def merge(d, o):
-            for k, v in o.items():
-                d[k] = merge(d.get(k) or {}, v) if isinstance(v, dict) and isinstance(d.get(k), dict) else v
-            return d
-        cfg = merge(cfg, yaml.safe_load(open(priv)) or {})
-        log(f"merged private overlay {priv}")
     World(cfg, a.seed).run()
 
 

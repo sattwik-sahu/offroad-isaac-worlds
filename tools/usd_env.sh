@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Source this to get a standalone Python with pxr + numpy/scipy/PIL/trimesh from the Isaac Sim 6.2 install,
 # without launching Kit.   Usage:  source tools/usd_env.sh ; kpy script.py
-ISAAC_SIM_DIR=${ISAAC_SIM_DIR:-$HOME/isaacsim}
+ISAAC_SIM_PATH=${ISAAC_SIM_PATH:-${ISAAC_SIM_DIR:-$HOME/isaacsim}}; ISAAC_SIM_DIR=$ISAAC_SIM_PATH; export ISAAC_SIM_PATH
 _E=$ISAAC_SIM_DIR/extscache
 _L=$(ls -d $_E/omni.usd.libs-* | head -1)
 _P=$(ls -d $_E/omni.usd.schema.physx-* | head -1)

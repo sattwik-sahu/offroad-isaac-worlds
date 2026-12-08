@@ -21,8 +21,9 @@ from pxr import Gf, Kind, Sdf, Usd, UsdGeom, UsdShade, Vt
 Image.MAX_IMAGE_PIXELS = None
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, ".."))
-ASSETS = os.environ.get("OFFROAD_ASSET_ROOT", os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "Assets")))
-MS_SRC = f"{ASSETS}/wakawaka/south_african_slate_quarry_high"
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from paths import PACKS as ASSETS  # noqa: E402
+MS_SRC = f"{ASSETS}/megascans"
 MS_RAW = os.environ.get("MS_RAW", "/tmp/claude-1000/s/876381342580/scratchpad/raw_ms")
 PH = f"{ASSETS}/External_CC0/models"
 LIB = f"{ROOT}/assets/lib"

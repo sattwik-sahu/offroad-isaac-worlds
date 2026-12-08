@@ -1,0 +1,62 @@
+# One environment for everything in this repository: ROS 2 Jazzy (RoboStack), the colcon build of ros2_ws/,
+# and the Python tools that do not need Isaac Sim (experiments, docs media, asset download).
+#
+#   pixi install                 # once (about 2 GB)
+#   pixi run build               # colcon build of ros2_ws/
+#   pixi run sim w2 jackal       # world + robot in Isaac Sim, ROS 2 topics live
+#   pixi shell                   # a shell with ROS 2 sourced (ros2 topic list, teleop, rviz2)
+#
+# Isaac Sim itself is NOT installed by pixi: set ISAAC_SIM_PATH if it is not at ~/isaacsim.
+[workspace]
+name = "offroad-isaac-worlds"
+channels = ["https://prefix.dev/robostack-jazzy", "https://prefix.dev/conda-forge"]
+platforms = ["linux-64"]
+requires-pixi = ">=0.40"
+
+[dependencies]
+python = "3.12.*"
+ros-jazzy-ros-base = "*"
+ros-jazzy-ros2cli = "*"
+ros-jazzy-rmw-fastrtps-cpp = "*"
+ros-jazzy-launch-ros = "*"
+ros-jazzy-robot-state-publisher = "*"
+ros-jazzy-xacro = "*"
+ros-jazzy-clearpath-platform-description = "*"   # Jackal (j100), Husky (a200), Warthog (w200), Dingo, Ridgeback
+ros-jazzy-clearpath-control = "*"              # controller configs the Clearpath xacros reference
+ros-jazzy-teleop-twist-keyboard = "*"
+ros-jazzy-rviz2 = "*"
+ros-jazzy-nav2-map-server = "*"
+ros-jazzy-tf2-ros = "*"
+ros-jazzy-tf2-tools = "*"
+ros-jazzy-sensor-msgs-py = "*"
+colcon-common-extensions = "*"
+setuptools = "<80"
+numpy = "*"
+scipy = "*"
+pillow = "*"
+pyyaml = "*"
+imageio = "*"
+requests = "*"
+tqdm = "*"
+gdown = "*"
+
+[activation]
+scripts = ["tools/env/activate.sh"]
+
+[activation.env]
+ROS_DISTRO = "jazzy"
+RMW_IMPLEMENTATION = "rmw_fastrtps_cpp"   # Isaac Sim ships FastDDS / CycloneDDS, not Zenoh
+
+[tasks]
+build = { cmd = "colcon --log-base ros2_ws/log build --symlink-install --base-paths ros2_ws/src --build-base ros2_ws/build --install-base ros2_ws/install", description = "Build the ROS 2 package (ros2_ws/)" }
+clean = { cmd = "rm -rf ros2_ws/build ros2_ws/install ros2_ws/log", description = "Remove ROS 2 build output" }
+isaacsim = { cmd = "tools/isaacsim.sh", description = "Open the Isaac Sim GUI, ROS 2-ready (for the robot tutorials)" }
+description = { cmd = "tools/describe.sh", description = "Publish a robot description: pixi run description jackal" }
+sim = { cmd = "tools/sim.sh", description = "Launch a world + robot: pixi run sim <world> <robot> [start] [extra launch args]" }
+smoke = { cmd = "ros2 run offroad_sim_bringup smoke_test", description = "Check every sensor topic and cmd_vel of a running sim" }
+teleop = { cmd = "ros2 run teleop_twist_keyboard teleop_twist_keyboard", description = "Drive with the keyboard" }
+fetch-assets = { cmd = "python tools/fetch_assets.py", description = "Download the asset packs listed in assets/sources.yaml" }
+pack-assets = { cmd = "python tools/pack_assets.py", description = "Maintainers: zip library / characters / worlds into dist/ for upload" }
+experiments = { cmd = "python tools/experiments.py", description = "Write nav/experiments.yaml (spawn/goal pairs) for built worlds" }
+world = { cmd = "tools/build_world.sh", description = "Generate a world from configs/<name>.yaml (runs Isaac Sim)" }
+check = { cmd = "tools/check_setup.sh", description = "Check Isaac Sim, assets, ROS 2 and the build" }

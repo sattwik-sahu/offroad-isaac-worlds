@@ -159,3 +159,10 @@ negative_obstacles:
   ditch_depth: [0.4, 1.0]
   route_offset: [0.0, 4.0]
   spacing: 10.0
+
+# Easter eggs: animated characters / animals (visual; the moose and spinosaurus also carry kinematic collision
+# proxies that stop a robot). Needs `pixi run fetch-assets --with characters`. enabled: false leaves them out.
+easter_eggs:
+  enabled: true
+  items:
+    - {kind: madagascar_trio, route_frac: 0.45, offset: 9.0, gloria: true}   # Alex, Gloria (dances), Marty (trots circles), Melman

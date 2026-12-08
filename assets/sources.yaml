@@ -1,0 +1,63 @@
+# Where `pixi run fetch-assets` gets every asset pack. Everything lands inside this repository (assets/, worlds/).
+#
+#   pixi run fetch-assets                    # required packs: enough to open and use the worlds
+#   pixi run fetch-assets --with worlds      # + the six pre-built worlds (skip `pixi run world ...`)
+#   pixi run fetch-assets --with robots      # + ready-made robots (Jackal, Warthog) with sensors and ROS 2 graphs
+#   pixi run fetch-assets --with characters  # + the easter-egg characters / animals
+#   pixi run fetch-assets --list             # show what is installed
+#
+# `url` may be a direct link or a Google Drive share link ("Anyone with the link"). An empty url means the pack
+# is not published yet: the fetcher says so and tells you which folder to fill by hand.
+# Maintainers: `pixi run pack-assets` writes the zips for library / characters / worlds into dist/.
+
+packs:
+  vegetation:
+    what: NVIDIA Omniverse "Vegetation" sample pack (Vegetation_NVD@10012) - trees, shrubs, grasses, tropical plants
+    url: https://d4i3qtqj3r0z5.cloudfront.net/Vegetation_NVD@10012.zip
+    bytes: 2740469812
+    extract: {Assets/Vegetation: assets/packs/Vegetation}
+    check: assets/packs/Vegetation/Trees
+    required: true
+
+  cc0:
+    what: Poly Haven CC0 logs, stumps, roots, boulders, ground textures and HDRI skies (downloaded one by one)
+    script: tools/fetch_cc0.py
+    check: assets/packs/External_CC0/hdri
+    required: true
+
+  library:
+    what: the converted, metre-scaled asset library the worlds reference (assets/lib, assets/textures, assets/catalog);
+      built by the maintainer from the Vegetation, CC0 and Megascans packs with tools/normalize_assets.py + build_asset_lib.py
+    url: ""                     # <- Google Drive link to offroad-library.zip
+    extract: {".": "."}
+    check: assets/lib/vegetation
+    required: true
+
+  worlds:
+    what: the six generated worlds (worlds/w1..w6), so you do not need to run the generator
+    url: ""                     # <- Google Drive link to offroad-worlds.zip
+    extract: {".": "."}
+    check: worlds/w2_woodland_dry/w2_woodland_dry.usda
+    required: false
+
+  robots:
+    what: ready-made robot USDs with sensors and ROS 2 graphs (robots/jackal, robots/warthog ...), the result of the
+      robot tutorials
+    url: ""                     # <- Google Drive link to offroad-robots.zip
+    extract: {".": "."}
+    check: robots/jackal/usd/jackal/jackal_ros.usda
+    required: false
+
+  characters:
+    what: rigged characters and animals for the optional easter eggs (assets/packs/animals, assets/characters)
+    url: ""                     # <- Google Drive link to offroad-characters.zip
+    extract: {".": "."}
+    check: assets/packs/animals
+    required: false
+
+  megascans:
+    what: Megascans "African Slate Quarry" kit (Fab, FBX + JPG) - only needed to rebuild assets/lib from source
+    url: ""                     # <- Google Drive link to the kit zip (the folder of xb5... asset ids)
+    extract: {".": assets/packs/megascans}
+    check: assets/packs/megascans
+    required: false

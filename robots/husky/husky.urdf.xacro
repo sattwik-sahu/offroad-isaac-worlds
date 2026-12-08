@@ -1,0 +1,7 @@
+<?xml version="1.0"?>
+<!-- Clearpath Husky from its official ROS 2 description (clearpath_platform_description, installed by pixi). -->
+<robot name="husky" xmlns:xacro="http://www.ros.org/wiki/xacro">
+  <xacro:include filename="$(find clearpath_platform_description)/urdf/common.urdf.xacro"/>
+  <xacro:include filename="$(find clearpath_platform_description)/urdf/a200/a200.urdf.xacro"/>
+  <xacro:a200/>
+</robot>

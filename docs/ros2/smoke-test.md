@@ -14,12 +14,8 @@
 With `-p save_dir:=snap/` it also writes the last RGB and depth image as PNG.
 
 ```bash
-# terminal 1 (pixi shell, FastDDS — see "Pixi + Jazzy setup")
-ros2 launch offroad_sim_bringup spawn.launch.py headless:=true \
-    world_usd:=$PWD/../worlds/w2_woodland_dry/w2_woodland_dry.usda robot_usd:=$PWD/../robots/jackal/jackal_ros.usda
-
-# terminal 2
-ros2 run offroad_sim_bringup smoke_test --ros-args -p linear:=0.8 -p seconds:=8.0
+pixi run sim w2 jackal s1 headless:=true          # terminal 1
+pixi run smoke                                     # terminal 2 (= ros2 run offroad_sim_bringup smoke_test)
 ```
 
 ## Results on the test machine

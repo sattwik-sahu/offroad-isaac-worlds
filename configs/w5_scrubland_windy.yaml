@@ -161,3 +161,11 @@ negative_obstacles:
   ditch_depth: [0.4, 1.0]
   route_offset: [0.0, 4.0]
   spacing: 10.0
+
+# Easter eggs: animated characters / animals (visual; the moose and spinosaurus also carry kinematic collision
+# proxies that stop a robot). Needs `pixi run fetch-assets --with characters`. enabled: false leaves them out.
+easter_eggs:
+  enabled: true
+  sand_layer: 2
+  items:
+    - {kind: delorean, route_frac: 0.5, offset: 9.0, sink: 0.25, drift_h: 0.75, yaw_off: 35.0}   # buried in a sand drift

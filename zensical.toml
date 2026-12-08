@@ -9,23 +9,30 @@ copyright = "Code: Apache-2.0. Third-party asset packs keep their own licences."
 nav = [
   { "Home" = "index.md" },
   { "Getting started" = "getting-started.md" },
+  { "Asset packs" = "assets.md" },
   { "Worlds" = [
       { "The six worlds" = "worlds/index.md" },
       { "Generating a world" = "worlds/generate.md" },
+      { "Spawn / goal pairs" = "worlds/experiments.md" },
       { "Negative obstacles" = "worlds/negative-obstacles.md" },
       { "Collision model" = "worlds/collisions.md" },
   ] },
+  { "Robots" = [
+      { "Tutorial: Jackal in the GUI" = "tutorials/jackal.md" },
+      { "Which robots?" = "tutorials/rovers.md" },
+      { "Clearpath Warthog" = "tutorials/warthog.md" },
+      { "Scripted robot setup" = "ros2/robot-setup.md" },
+  ] },
   { "ROS 2" = [
-      { "Pixi + Jazzy setup" = "ros2/pixi-setup.md" },
+      { "Pixi + Jazzy" = "ros2/pixi-setup.md" },
       { "Spawn launch file" = "ros2/launch.md" },
-      { "Making a robot ROS 2 ready" = "ros2/robot-setup.md" },
       { "Smoke test" = "ros2/smoke-test.md" },
   ] },
-  { "Tutorial: Clearpath Warthog" = "tutorials/warthog.md" },
   { "Validation" = "validation.md" },
   { "Reference" = [
       { "Tools" = "reference/tools.md" },
       { "Repository layout" = "reference/layout.md" },
+      { "PhysX or Newton?" = "reference/newton.md" },
       { "Troubleshooting" = "reference/troubleshooting.md" },
   ] },
 ]

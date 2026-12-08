@@ -1,8 +1,10 @@
 # generated data
 /worlds/
 assets/*
+# (assets/packs, assets/lib ... come from `pixi run fetch-assets`)
 !assets/materials/
 !assets/catalog/
+!assets/sources.yaml
 assets/catalog/*
 !assets/catalog/library.json
 robots/*/usd/
@@ -19,10 +21,12 @@ ros2_ws/build/
 ros2_ws/install/
 ros2_ws/log/
 
-# private (third-party characters, local notes)
-configs/private/
-tools/easter_eggs.py
-tools/char_rig.py
-tools/convert_glb.py
-tools/render_tour.py
+# local notes
 README.private.md
+# Isaac Sim GUI session data of the docs walkthrough
+/tools/docs/portable/
+/dist/
+
+# pixi environment (pixi.lock is tracked)
+/.pixi/
+/assets/.downloads/

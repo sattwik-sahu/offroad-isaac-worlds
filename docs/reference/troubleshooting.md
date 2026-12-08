@@ -8,8 +8,14 @@ mesh per material. Regenerate older worlds.
 
 ### `Expected RMW implementation identifier of 'rmw_fastrtps_cpp' but instead found 'rmw_zenoh_cpp'`
 
-The pixi `jazzy_ws` environment pre-loads the Zenoh RMW. In every pixi shell: `unset LD_PRELOAD` and
-`export RMW_IMPLEMENTATION=rmw_fastrtps_cpp` ([why](../ros2/pixi-setup.md)).
+Something set `RMW_IMPLEMENTATION=rmw_zenoh_cpp` or pre-loads the Zenoh library (`LD_PRELOAD`), e.g. another ROS
+workspace sourced in your shell profile. This repository's `pixi shell` uses FastDDS on both sides; start
+from a clean terminal ([why](../ros2/pixi-setup.md)).
+
+### `ROS2 Bridge startup failed` / `librcutils.so` not found
+
+`ROS_DISTRO` was set when Isaac Sim started, so it skipped its bundled ROS 2 libraries. Start Isaac Sim with
+`pixi run isaacsim` or `pixi run sim`, which unset it.
 
 ### No topics from Isaac Sim
 
@@ -20,8 +26,9 @@ The pixi `jazzy_ws` environment pre-loads the Zenoh RMW. In every pixi shell: `u
 
 ### The robot falls through the ground, has no physics, or lies in pieces
 
-The URDF importer of Isaac Sim 6.x puts physics in a **`Physics` variant set** without a default. Select `physx`
-(Property panel ▸ Variants) or run `robot_ros2_setup.py`, which selects it.
+The URDF importer of Isaac Sim 6.x puts physics in a **`Physics` variant set** and selects `physx` only for the
+session. Select it in the Property panel (▸ Variants ▸ Physics) before saving ([Jackal tutorial, step 2](../tutorials/jackal.md#2-three-settings-on-the-imported-robot)),
+or use `robot_ros2_setup.py`, which selects it.
 
 ### The robot jumps or flies away on Play
 

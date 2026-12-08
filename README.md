@@ -1,7 +1,8 @@
 # Off-road worlds for Isaac Sim 6.2
 
-Six procedurally generated, unstructured outdoor worlds for evaluating **autonomous off-road navigation** in
-NVIDIA Isaac Sim 6.2, plus the tooling to put any wheeled robot in them and drive it over **ROS 2 Jazzy**.
+Six procedurally generated, unstructured outdoor worlds for testing **autonomous off-road navigation** in NVIDIA
+Isaac Sim 6.2. Any wheeled robot can be put in them and driven over **ROS 2 Jazzy**. The repository is
+self-contained: one `pixi install` gives you ROS 2, and every path stays inside the clone.
 
 **Documentation:** https://sattwik-sahu.github.io/offroad-isaac-worlds/
 
@@ -16,51 +17,57 @@ NVIDIA Isaac Sim 6.2, plus the tooling to put any wheeled robot in them and driv
 | W5 | Karoo / Namaqualand rocky shrubland | moving cloud shadows |
 | W6 | Subalpine spruce–fir forest in winter | snow, frozen ponds |
 
-* 120 m × 120 m of undulating terrain per world, with a **triangle-mesh collider** on the exact heightfield and
-  per-surface friction (mud, gravel, rock, snow, ice …)
-* research-based vegetation density and clustering; trees, rocks, logs and woody shrubs collide, grass and ferns
-  do not (vehicles drive through them)
-* **negative obstacles**: potholes and ditches carved into the ground
-* loose debris as dynamic rigid bodies, ponds and puddles, verified spawn → goal routes, occupancy maps,
-  ground-truth heightmaps
-* validated by driving a Clearpath **Jackal** and **Warthog** into every obstacle class
-* `ros2 launch offroad_sim_bringup spawn.launch.py world_usd:=… robot_usd:=… x:=… y:=… yaw:=…` brings up world +
-  robot with camera, depth, LiDAR, IMU, odometry, TF and `cmd_vel`
-
 ## Quick start
 
 ```bash
-# world (needs the asset packs, see the docs)
-tools/build_world.sh configs/w2_woodland_dry.yaml --no-tour --no-bench
-
-# ROS 2 Jazzy via pixi (IsaacSim-ros_workspaces), then this repo's package
-cd ros2_ws && pixi run --manifest-path ~/IsaacSim-ros_workspaces/jazzy_ws/pixi.toml colcon build --symlink-install
-
-# in a pixi shell:  unset LD_PRELOAD; export RMW_IMPLEMENTATION=rmw_fastrtps_cpp; source install/setup.bash
-ros2 launch offroad_sim_bringup spawn.launch.py \
-    world_usd:=$PWD/../worlds/w2_woodland_dry/w2_woodland_dry.usda \
-    robot_usd:=$PWD/../robots/jackal/jackal_ros.usda x:=-44 y:=-43 yaw:=45
-ros2 run offroad_sim_bringup smoke_test
+git clone https://github.com/sattwik-sahu/offroad-isaac-worlds.git && cd offroad-isaac-worlds
+pixi install                       # ROS 2 Jazzy + tools, inside .pixi/
+pixi run build                     # ROS 2 package
+pixi run fetch-assets              # asset packs -> assets/   (add --with worlds robots to skip building them)
+pixi run world w2                  # build a world (~3 min)
+pixi run sim w2 jackal s1          # Isaac Sim: world W2, Jackal at spawn point s1
+# second terminal
+pixi run teleop                    # drive; or: pixi shell, then ros2 topic list / rviz2
 ```
 
-Full guides: [getting started](https://sattwik-sahu.github.io/offroad-isaac-worlds/getting-started/),
-[Warthog tutorial](https://sattwik-sahu.github.io/offroad-isaac-worlds/tutorials/warthog/),
-[collision model](https://sattwik-sahu.github.io/offroad-isaac-worlds/worlds/collisions/).
+Isaac Sim 6.2 is the only thing outside the repository. Set `ISAAC_SIM_PATH` if it is not in `~/isaacsim`.
+
+## What is in a world
+
+* 120 m × 120 m of undulating terrain with a **triangle-mesh collider** on the exact heightfield, and friction
+  per surface (mud, gravel, rock, snow, ice …).
+* Research-based vegetation density and clustering. Trees, rocks, logs and woody shrubs collide; grass and ferns
+  don't, so vehicles drive through them.
+* **Negative obstacles**: dry potholes and ditches carved into the ground.
+* Loose debris as dynamic rigid bodies, plus ponds, puddles and frozen tarns.
+* `nav/experiments.yaml`: **spawn/goal pairs `s1/g1 … s8/g8`**, each checked reachable, for repeatable
+  experiments.
+* Occupancy maps, ground-truth heightmaps, and a top-down overview.
+* Validated by driving a Clearpath **Jackal** and **Warthog** into every obstacle class.
+* Optional animated easter eggs, switched on or off with `easter_eggs.enabled` in each world config.
+
+## Robots
+
+The [Jackal tutorial](https://sattwik-sahu.github.io/offroad-isaac-worlds/tutorials/jackal/) builds a robot entirely
+in the Isaac Sim GUI. It imports the robot from its ROS 2 description, adds a front RGB-D camera and an Ouster
+LiDAR, then adds the ROS 2 graphs for the camera, LiDAR, odometry (`world → odom → base_link`) and `cmd_vel`.
+The same steps work for the Husky, the Warthog and other open-source rovers.
 
 ## Repository
 
 | Path | |
 |---|---|
-| `configs/` | one YAML per world |
-| `tools/` | world generator, asset pipeline, robot / ROS 2 tools, drive tests |
+| `pixi.toml` | the environment and every command (`pixi task list`) |
+| `configs/` | one YAML per world (terrain, vegetation, lighting, easter eggs) |
+| `tools/` | world generator, asset pipeline, experiments, robot and ROS 2 helpers, drive tests |
 | `ros2_ws/src/offroad_sim_bringup` | ROS 2 package: spawn launch, robot description launch, smoke test |
-| `robots/warthog/warthog.urdf.xacro` | Warthog entry point for the tutorial |
+| `robots/<name>/` | robot descriptions (xacro) and, once built or fetched, their USDs |
+| `assets/sources.yaml` | where each asset pack is downloaded from |
 | `docs/`, `zensical.toml` | documentation site |
-| `REPORT.md` | per-world statistics |
 
-Generated worlds (~250 MB each), asset wrappers and robot USDs are not tracked; they are rebuilt from the
-configs. The third-party asset packs (NVIDIA Vegetation pack, a Quixel Megascans kit, CC0 assets from Poly Haven
-and ambientCG) keep their own licences and are not redistributed.
+Generated worlds, the asset packs and robot USDs are not tracked: `pixi run fetch-assets` downloads them. The
+third-party asset packs (NVIDIA Vegetation pack, a Megascans kit, CC0 assets from Poly Haven) keep their own
+licences.
 
 ## License
 

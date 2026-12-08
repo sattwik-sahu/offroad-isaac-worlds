@@ -24,8 +24,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from asset_registry import REGISTRY  # noqa: E402
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
-VEG_ROOT = os.path.join(os.environ.get("OFFROAD_ASSET_ROOT", os.path.normpath(os.path.join(
-    os.path.dirname(os.path.abspath(__file__)), "..", "..", "..", "Assets"))), "Vegetation")
+from paths import VEGETATION as VEG_ROOT  # noqa: E402
 NORM = json.load(open(f"{ROOT}/assets/catalog/normalized.json"))
 TRUNK_RE = re.compile(r"bark|trunk|_base|stem|stalk", re.I)
 RNG = np.random.default_rng(0)
@@ -152,11 +151,14 @@ def _ci_find(path):
 
 
 def texture_fix_layer(src_file, name):
-    """Vegetation pack materials reference textures with wrong case (authored on Windows).
-    Author a small layer that sublayers the original and overrides only the broken asset paths.
-    Returns the file to reference (fix layer or the original)."""
+    """Small repairs to Vegetation pack assets, authored as a layer that sublayers the original:
+    * materials that reference textures with the wrong case (authored on Windows): fix the asset paths;
+    * empty meshes (no points; e.g. Red_Cedar): deactivate them. PhysX ignores them, Newton's USD importer fails on them.
+    Returns (file to reference, number of fixes): the fix layer, or the original if nothing needed fixing."""
     st = Usd.Stage.Open(src_file, Usd.Stage.LoadAll)
     fixes = []
+    empty = [p.GetPath() for p in st.Traverse()
+             if p.IsA(UsdGeom.Mesh) and len(UsdGeom.Mesh(p).GetPointsAttr().Get() or []) == 0]
     for prim in st.Traverse():
         if not prim.IsA(UsdShade.Shader):
             continue
@@ -171,7 +173,7 @@ def texture_fix_layer(src_file, name):
             cand = _ci_find(os.path.normpath(os.path.join(layer_dir, v.path)))
             if cand:
                 fixes.append((prim.GetPath(), inp.GetFullName(), cand))
-    if not fixes:
+    if not fixes and not empty:
         return src_file, 0
     out = f"{ROOT}/assets/lib/vegetation/_fix/{name}.usda"
     os.makedirs(os.path.dirname(out), exist_ok=True)
@@ -184,10 +186,12 @@ def texture_fix_layer(src_file, name):
     for pp, attr, cand in fixes:
         a = fst.OverridePrim(pp).CreateAttribute(attr, Sdf.ValueTypeNames.Asset)
         a.Set(Sdf.AssetPath(os.path.relpath(cand, os.path.dirname(out))))
+    for pp in empty:
+        fst.OverridePrim(pp).SetActive(False)
     UsdGeom.SetStageMetersPerUnit(fst, UsdGeom.GetStageMetersPerUnit(st))
     UsdGeom.SetStageUpAxis(fst, UsdGeom.GetStageUpAxis(st))
     lay.Save()
-    return out, len(fixes)
+    return out, len(fixes) + len(empty)
 
 
 def build(name, spec):

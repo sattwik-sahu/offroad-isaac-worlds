@@ -1,0 +1,7 @@
+<?xml version="1.0"?>
+<!-- Clearpath Jackal from its official ROS 2 description (clearpath_platform_description, installed by pixi). -->
+<robot name="jackal" xmlns:xacro="http://www.ros.org/wiki/xacro">
+  <xacro:include filename="$(find clearpath_platform_description)/urdf/common.urdf.xacro"/>
+  <xacro:include filename="$(find clearpath_platform_description)/urdf/j100/j100.urdf.xacro"/>
+  <xacro:j100/>
+</robot>

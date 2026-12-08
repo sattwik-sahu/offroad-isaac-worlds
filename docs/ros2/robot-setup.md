@@ -1,4 +1,4 @@
-# Making a robot ROS 2 ready
+# Scripted robot setup (optional)
 
 The launch file only spawns USDs; whatever ROS 2 interface a robot has must be **inside its USD** as OmniGraph
 action graphs. `tools/robot_ros2_setup.py` adds a complete, standard interface to any wheeled robot USD (for

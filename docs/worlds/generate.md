@@ -4,7 +4,7 @@ A world is fully described by one YAML file in `configs/`. The generator is dete
 the same config always produces the same world.
 
 ```bash
-tools/build_world.sh configs/w3_foothills_morning.yaml --no-tour --no-bench
+pixi run world w3                       # = tools/build_world.sh configs/w3_foothills_morning.yaml
 ```
 
 `build_world.sh` runs the whole pipeline for one world:
@@ -14,20 +14,22 @@ flowchart LR
   A[generate_world.py<br/>terrain, water, negative obstacles,<br/>scatter, routes, USD layers, nav data] --> B[settle_dynamic.py<br/>3 s PhysX drop of loose debris,<br/>poses baked back]
   B --> C[make_views.py<br/>preview camera views]
   C -. --previews .-> D[render_views.py]
-  C -. default .-> E[FPS bench: RTX camera + LiDAR]
+  C -. --bench .-> E[FPS bench: RTX camera + LiDAR]
 ```
+
+The generator also writes `nav/experiments.yaml`, the [spawn/goal pairs](experiments.md).
 
 | Flag | Effect |
 |---|---|
-| `--no-tour` | skip the fly-through video (slow; not needed for navigation) |
-| `--no-bench` | skip the 60 s FPS benchmark |
 | `--previews` | render the preview stills into `worlds/<w>/previews/` |
+| `--bench` | 60 s FPS benchmark with an RTX camera and an RTX LiDAR |
+| `--tour` | fly-through video (only if `tools/render_tour.py` is present; slow) |
 
 To save a world under a different name or folder (e.g. for a launch file), simply copy the folder — every asset
 path inside is relative — or *flatten* it into one file:
 
 ```bash
-~/isaacsim/python.sh -c "
+$ISAAC_SIM_PATH/python.sh -c "
 from pxr import Usd
 Usd.Stage.Open('worlds/w3_foothills_morning/w3_foothills_morning.usda').Export('/data/w3_flat.usd')"
 ```
@@ -41,16 +43,8 @@ Usd.Stage.Open('worlds/w3_foothills_morning/w3_foothills_morning.usda').Export('
 
 The generator places *wrappers* from `assets/lib/` — small USD files in metres that reference the source asset
 (the visual, made instanceable) and add a collision proxy plus metadata (`offroad:cls`, height, footprint
-radius, trunk radius, physics material). They are built once from the source packs:
-
-```bash
-export OFFROAD_ASSET_ROOT=/path/to/Assets          # Vegetation/, Megascans kit, External_CC0/
-source tools/usd_env.sh
-~/isaacsim/python.sh tools/convert_fbx.py           # Megascans FBX -> USD (metres, Z-up)
-kpy tools/fetch_cc0.py                              # CC0 logs, boulders, ground textures, HDRIs (Poly Haven, ambientCG)
-kpy tools/normalize_assets.py                       # units / axis / pivots
-kpy tools/build_asset_lib.py                        # wrappers + collision proxies -> assets/lib, assets/catalog/library.json
-```
+radius, trunk radius, physics material). `pixi run fetch-assets` downloads them ready-made. To rebuild them
+from the source packs in `assets/packs/`, see [Asset packs](../assets.md#rebuilding-the-library-from-source).
 
 `tools/asset_registry.py` is the list of every asset with its class (`tree`, `boulder`, `log`, `shrub_solid`,
 `shrub_woody`, `shrub_soft`, `groundcover`, ...), physics material and scale range. The class decides the
@@ -118,7 +112,30 @@ lighting: {...}      # sun, HDRI dome, fog
 
 (Combine mode *average*; all in `tools/generate_world.py`, `PHYS_MATERIALS`.)
 
-## 3. Private overlays
+## 3. Easter eggs
 
-Anything you do not want in a shared config can live in `configs/private/<same name>.yaml` (git-ignored). The
-generator deep-merges it over the public config when it exists — handy for experiment-specific variations.
+Each world config ends with an optional `easter_eggs:` block: animated characters and animals placed beside
+the main route. Turn them on or off per world:
+
+```yaml title="configs/w6_snow_conifer.yaml (end)"
+easter_eggs:
+  enabled: true        # false: build the world without them
+  items:
+    - {kind: penguins_moose, route_frac: 0.6, offset: 10.0, ice_age: true, herd_frac: 0.18}
+```
+
+then rebuild the world (`pixi run world w6`). The models come from the optional characters pack
+(`pixi run fetch-assets --with characters`). If the pack is missing, the world is built without them and the
+generator prints a note.
+
+| Key | Meaning |
+|---|---|
+| `enabled` | build the characters into `easter_eggs.usdc` (sublayer of the world) |
+| `items[].kind` | which group: `alligators` (W1), `madagascar_trio` (W2), `kong` (W3), `dinosaurs` (W4), `delorean` (W5), `penguins_moose` (W6) |
+| `route_frac`, `offset` | where along the main route (0–1) and how far to its side (m) |
+| other keys | per-kind options, documented at the top of `tools/easter_eggs.py` |
+
+The characters are animated on a 20 s loop that plays with the timeline. Cameras and the RTX LiDAR see them.
+They have no colliders, except the **animals that move through the scene**: the W6 moose and the W4
+spinosaurus. Those carry kinematic box proxies that follow the animation and stop or push a robot. The spawn
+launch has `no_eggs:=true` to switch the whole layer off for a run without rebuilding.

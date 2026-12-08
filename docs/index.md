@@ -20,9 +20,9 @@ robot USD into any world with one launch command.
 
 -   **ROS 2 Jazzy via pixi**
 
-    `ros2 launch offroad_sim_bringup spawn.launch.py world_usd:=… robot_usd:=… x:=… y:=… yaw:=…` starts Isaac Sim,
-    places the robot on the terrain and the robot's own OmniGraphs publish `/odom`, `/tf`, `/imu`, camera and LiDAR
-    and subscribe to `/cmd_vel`.
+    `pixi run sim w2 jackal s1` starts Isaac Sim with world W2 and the Jackal at spawn point `s1`. The robot's
+    own OmniGraphs publish `/odom`, `world → odom → base_link`, camera and LiDAR, and subscribe to `/cmd_vel`.
+    Each world comes with reachable [spawn/goal pairs](worlds/experiments.md) for repeatable experiments.
 
 -   **Validated with real robots**
 
@@ -51,15 +51,15 @@ flowchart LR
   end
   subgraph Robot["Robot (USD with ROS 2 graphs)"]
     xacro[URDF / xacro] --> rsp[robot_state_publisher]
-    rsp -- "Import from ROS2 URDF Node" --> rusd[robot.usd]
-    rusd --> setup[tools/robot_ros2_setup.py] --> rros[robot_ros.usda]
+    rsp -- "Import from ROS2 URDF Node" --> rusd[robot.usda]
+    rusd -- "GUI: sensors + ROS 2 OmniGraphs" --> rros[robot_ros.usda]
   end
-  usd --> launch[ros2 launch offroad_sim_bringup spawn.launch.py]
+  usd --> launch[pixi run sim world robot sN]
   rros --> launch
   launch --> sim[Isaac Sim: world + robot playing]
-  sim -- "/odom /tf /imu /camera/* /lidar/points /clock" --> stack[your navigation stack]
+  sim -- "/odom /tf /camera/* /lidar/points /clock" --> stack[your navigation stack]
   stack -- "/cmd_vel" --> sim
 ```
 
-Start with [Getting started](getting-started.md), or jump straight to the
-[Warthog tutorial](tutorials/warthog.md).
+Start with [Getting started](getting-started.md), then build a robot with the
+[Jackal tutorial](tutorials/jackal.md).

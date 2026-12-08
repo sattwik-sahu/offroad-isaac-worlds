@@ -12,7 +12,8 @@ import os
 import sys
 import urllib.request
 
-DEST = os.path.abspath(os.path.join(os.path.dirname(__file__), "../../../Assets/External_CC0"))
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from paths import CC0 as DEST  # noqa: E402
 UA = {"User-Agent": "offroad-sim-asset-fetch/1.0"}
 
 MODELS = {

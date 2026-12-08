@@ -200,6 +200,17 @@ log(f"robot {robot_usd} -> {args.prim} at x={x:.2f} y={y:.2f} z={z:.2f} yaw={yaw
 graphs = [str(p.GetPath()) for p in Usd.PrimRange(robot) if p.GetTypeName() == "OmniGraph"]
 log(f"robot OmniGraphs: {graphs if graphs else 'none (the robot will not talk to ROS 2)'}")
 
+# world -> odom: the Odometry Publisher graph (Tools > Robotics > ROS 2 OmniGraphs) publishes it as identity, i.e. it
+# puts "world" wherever the robot started. Pin it to the spawn pose instead, so TF "world" is the world's frame
+# (the frame of nav/occupancy.yaml and nav/experiments.yaml).
+for p in Usd.PrimRange(robot):
+    if p.GetAttribute("node:type").Get() == "isaacsim.ros2.bridge.ROS2PublishRawTransformTree" and \
+            p.GetAttribute("inputs:parentFrameId").Get() == "world" and p.GetAttribute("inputs:childFrameId").Get() == "odom":
+        h = math.radians(yaw) / 2
+        p.GetAttribute("inputs:translation").Set(Gf.Vec3d(x, y, z))
+        p.GetAttribute("inputs:rotation").Set(Gf.Quatd(math.cos(h), 0, 0, math.sin(h)))
+        log(f"world -> odom set to the spawn pose ({p.GetPath()})")
+
 # ------------------------------------------------------------------ /clock
 if not args.no_clock:
     og.Controller.edit(
