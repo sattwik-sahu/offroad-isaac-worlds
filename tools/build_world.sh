@@ -31,4 +31,5 @@ if opt --bench; then
   "$ISAAC/python.sh" tools/render_views.py --stage "$W/$NAME.usda" --views "$W/nav/bench_views.json" --out "$W/nav" --settle 30 --bench-seconds 60 --lidar --play --no-viewport 2>&1 | filt "BENCH"
   rm -f "$W"/nav/b?_*.jpg "$W"/nav/spawn_robot_eye.jpg
 fi
-echo "== done: $W/$NAME.usda"
+echo "== package (one self-contained file)"; kpy tools/package_world.py "$W" 2>&1 | filt "\[package\]"
+echo "== done: $W/$NAME.usda  +  $W/$NAME.usdz (share this one)"

@@ -59,4 +59,5 @@ fetch-assets = { cmd = "python tools/fetch_assets.py", description = "Download t
 pack-assets = { cmd = "python tools/pack_assets.py", description = "Maintainers: zip library / characters / worlds into dist/ for upload" }
 experiments = { cmd = "python tools/experiments.py", description = "Write nav/experiments.yaml (spawn/goal pairs) for built worlds" }
 world = { cmd = "tools/build_world.sh", description = "Generate a world from configs/<name>.yaml (runs Isaac Sim)" }
+package = { cmd = "bash -c 'source tools/usd_env.sh; for w in worlds/$0*/; do kpy tools/package_world.py $w 2>&1 | grep -F [package; done'", description = "Pack a built world into one self-contained worlds/<w>/<w>.usdz: pixi run package w2" }
 check = { cmd = "tools/check_setup.sh", description = "Check Isaac Sim, assets, ROS 2 and the build" }

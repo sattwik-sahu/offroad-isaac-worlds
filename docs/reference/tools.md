@@ -4,7 +4,8 @@ Everything lives in `tools/`. The common commands are pixi tasks (`pixi task lis
 
 | Task | Runs |
 |---|---|
-| `pixi run world <w>` | `build_world.sh` (generate → settle → views) |
+| `pixi run world <w>` | `build_world.sh` (generate → settle → views → one-file `<w>.usdz`) |
+| `pixi run package <w>` | `package_world.py`: re-pack a built world into one self-contained `.usdz` |
 | `pixi run experiments <world dir>` | `experiments.py`: spawn/goal pairs |
 | `pixi run fetch-assets [--with …]` / `pack-assets` | `fetch_assets.py` / `pack_assets.py` |
 | `pixi run isaacsim` | Isaac Sim GUI, ROS 2-ready (`isaacsim.sh`) |
@@ -20,7 +21,8 @@ Everything lives in `tools/`. The common commands are pixi tasks (`pixi task lis
 
 | Tool | Runs with | What it does |
 |---|---|---|
-| `build_world.sh <config>` | bash | full pipeline for one world: generate → settle → views (→ previews, FPS bench) |
+| `build_world.sh <config>` | bash | full pipeline for one world: generate → settle → views → package (→ previews, FPS bench) |
+| `package_world.py <world dir>` | kpy | packs the world + `nav/` into one deterministic, self-contained `<w>.usdz` |
 | `generate_world.py <config>` | kpy | terrain, water, negative obstacles, scatter, routes; writes all USD layers and `nav/` |
 | `terrain.py`, `noise.py` | (module) | heightfield synthesis: fBm, ridged noise, domain warp, mounds, hydraulic + thermal erosion |
 | `water.py` | (module) | ponds and puddles: site selection, carving, waterline surfaces, ice |

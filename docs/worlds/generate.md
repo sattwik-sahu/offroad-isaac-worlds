@@ -25,19 +25,23 @@ The generator also writes `nav/experiments.yaml`, the [spawn/goal pairs](experim
 | `--bench` | 60 s FPS benchmark with an RTX camera and an RTX LiDAR |
 | `--tour` | fly-through video (only if `tools/render_tour.py` is present; slow) |
 
-To save a world under a different name or folder (e.g. for a launch file), simply copy the folder — every asset
-path inside is relative — or *flatten* it into one file:
+### One file to share: `<w>.usdz`
+
+The last build step packs the world into **one self-contained file**, `worlds/<w>/<w>.usdz` (0.5–1.1 GB). It holds
+every layer, mesh, texture and MDL material the world uses, plus its `nav/` folder (occupancy map, heightmap,
+spawn/goal pairs). Send that one file; it opens on any machine with Isaac Sim, without this repo or the asset
+packs. Only Kit's built-in MDLs (`OmniPBR.mdl` …) come from Isaac Sim itself.
 
 ```bash
-$ISAAC_SIM_PATH/python.sh -c "
-from pxr import Usd
-Usd.Stage.Open('worlds/w3_foothills_morning/w3_foothills_morning.usda').Export('/data/w3_flat.usd')"
+pixi run package w2                          # re-pack an already built world (pixi run world does it for you)
 ```
 
-!!! tip "Keep `nav/` next to the world"
-    `spawn_sim.py` reads `nav/heightmap.npy` next to the world file to place the robot on the terrain. If you
-    export the world elsewhere, copy `nav/` along (or pass `z:=` explicitly). Without it, the ground height is
-    found with a downward physics raycast instead.
+- **Open it**: *File ▸ Open* in Isaac Sim, or `open_stage(".../w2_woodland_dry.usdz")`. A packed world is
+  read-only: add robots on top and *Save As* a new `.usda` if you want to keep your edits.
+- **Launch it**: `ros2 launch offroad_sim_bringup spawn.launch.py world_usd:=/any/w2_woodland_dry.usdz robot:=jackal start:=s1`
+  reads the spawn points and the heightmap straight from the package.
+- **Same seed, same file**: generation is deterministic per config + seed, and the packer writes files in sorted
+  order with fixed timestamps, so rebuilding a world gives a byte-identical `.usdz`.
 
 ## 1. Asset library
 

@@ -14,7 +14,7 @@ Arguments
   world           world name or prefix in worlds/ (w2, w2_woodland_dry); ignored if world_usd is given
   robot           robot name in robots/ (jackal -> robots/jackal/**/jackal_ros.usd[a]); ignored if robot_usd is given
   start           spawn point from worlds/<w>/nav/experiments.yaml (s1, s2, ...); x/y/yaw override it
-  world_usd       world root file (worlds/<w>/<w>.usda) or a USD you saved from it          
+  world_usd       world root file (worlds/<w>/<w>.usda), its packed <w>.usdz, or a USD saved from it          
   robot_usd       robot USD with its ROS 2 OmniGraphs (cmd_vel, odom, tf, sensors)
   x, y, yaw       spawn pose in the world frame (m, m, deg); empty = the world's spawn marker
   z               absolute z; empty = terrain height under the robot + clearance
@@ -94,9 +94,16 @@ def resolve(c):
         robot = hits[0]
     if c("start"):
         ex = os.path.join(os.path.dirname(os.path.expanduser(world)), "nav", "experiments.yaml")
-        if not os.path.exists(ex):
+        if world.endswith(".usdz"):                     # packed world: nav/ is inside the package
+            import zipfile
+            with zipfile.ZipFile(os.path.expanduser(world)) as z:
+                ex = os.path.dirname(z.namelist()[0]) + "/nav/experiments.yaml"
+                txt = z.read(ex) if ex in z.namelist() else None
+        else:
+            txt = open(ex).read() if os.path.exists(ex) else None
+        if txt is None:
             raise RuntimeError(f"start:={c('start')} needs {ex} (pixi run experiments worlds/<w>)")
-        p = yaml.safe_load(open(ex))["points"].get(c("start"))
+        p = yaml.safe_load(txt)["points"].get(c("start"))
         if p is None or not c("start").startswith("s"):
             raise RuntimeError(f"start:={c('start')}: use a spawn point s1..sN from {ex}")
         pose = dict(x=str(p["x"]), y=str(p["y"]), yaw=str(p.get("yaw_deg", 0.0)))

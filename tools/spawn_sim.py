@@ -17,6 +17,7 @@ What happens:
      (or for --duration seconds).
 """
 import argparse
+import io
 import json
 import math
 import os
@@ -72,6 +73,8 @@ ctx.open_stage(world)
 while ctx.get_stage_loading_status()[2] > 0:
     app.update()
 stage = ctx.get_stage()
+if world.endswith(".usdz"):                     # a packed world is read-only: put the robot etc. in the session layer
+    stage.SetEditTarget(stage.GetSessionLayer())
 log(f"world {world}")
 
 if args.no_eggs and stage.GetPrimAtPath("/World/EasterEggs"):
@@ -79,16 +82,26 @@ if args.no_eggs and stage.GetPrimAtPath("/World/EasterEggs"):
 
 # ------------------------------------------------------------------ ground height
 # Look for nav/heightmap.npy next to the world file (also works for a world saved elsewhere if nav/ was copied).
+# A packed world (<w>.usdz) carries nav/ inside the package.
+def nav_file(name):
+    if world.endswith(".usdz"):
+        import zipfile
+        with zipfile.ZipFile(world) as z:
+            entry = os.path.dirname(z.namelist()[0]) + "/nav/" + name
+            return io.BytesIO(z.read(entry)) if entry in z.namelist() else None
+    for d in (os.path.dirname(world), os.path.dirname(os.path.dirname(world))):
+        if os.path.exists(os.path.join(d, "nav", name)):
+            return open(os.path.join(d, "nav", name), "rb")
+
+
 Hm, HALF, RES = None, None, None
-for d in (os.path.dirname(world), os.path.dirname(os.path.dirname(world))):
-    hp = os.path.join(d, "nav", "heightmap.npy")
-    if os.path.exists(hp):
-        Hm = np.load(hp)
-        mp = os.path.join(d, "nav", "metadata.json")
-        meta = json.load(open(mp)) if os.path.exists(mp) else {}
-        HALF = meta.get("half_size_m", (Hm.shape[0] - 1) * 0.25 / 2)
-        RES = 2 * HALF / (Hm.shape[0] - 1)
-        break
+hf = nav_file("heightmap.npy")
+if hf is not None:
+    Hm = np.load(hf)
+    mf = nav_file("metadata.json")
+    meta = json.load(mf) if mf is not None else {}
+    HALF = meta.get("half_size_m", (Hm.shape[0] - 1) * 0.25 / 2)
+    RES = 2 * HALF / (Hm.shape[0] - 1)
 
 
 def ground(x, y):
